@@ -189,21 +189,22 @@ export default function ProcessPage() {
     return () => observer.disconnect()
   }, [prefersReducedMotion])
 
-  return (
+    return (
     <div className="page-shell bg-[#f8fcf8] text-[#14291d]">
       <section className="relative min-h-[40vh] overflow-hidden border-b border-[#d5e7d6] bg-[#f8fdf8] px-4 pb-16 pt-44 sm:px-6 lg:px-8">
         <img
           src={processHeroImage}
           alt="E-waste recycling process"
-          className="absolute inset-0 h-full w-full object-cover opacity-50"
+          className="absolute inset-0 h-full w-full object-cover opacity-92 contrast-[1.08] saturate-[1.08]"
         />
-        <div className="absolute inset-0 opacity-12">
+        <div className="absolute inset-0 opacity-32">
           <ParticleCanvas />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-white/14 to-[#f8fdf8]/24" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_34%,rgba(0,0,0,0.14),rgba(0,0,0,0.58)_72%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/58 via-black/50 to-black/68" />
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
-          <p data-animate="down" className="reveal text-sm text-[#234233]">
+          <p data-animate="down" className="reveal text-sm text-white/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]">
             <Link to="/" className="hover:text-accent-green">
               Home
             </Link>{' '}
@@ -214,12 +215,16 @@ export default function ProcessPage() {
           <h1
             data-animate="down"
             data-delay="120"
-            className="reveal mt-4 font-heading text-4xl text-accent-green sm:text-5xl"
+            className="reveal mt-4 font-heading text-4xl text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.55)] sm:text-5xl"
           >
             HOW IT WORKS
           </h1>
 
-          <p data-animate="up" data-delay="220" className="reveal mt-4 text-base text-[#1f3b2b] sm:text-lg">
+          <p
+            data-animate="up"
+            data-delay="220"
+            className="reveal mt-4 text-base text-white/90 [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-lg"
+          >
             Our step-by-step e-waste recycling process
           </p>
         </div>

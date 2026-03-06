@@ -8,9 +8,10 @@ export default function PageHero({ title, subtitle, backgroundImage, backgroundA
           <img
             src={backgroundImage}
             alt={backgroundAlt || `${title} banner`}
-            className="absolute inset-0 h-full w-full object-cover opacity-60"
+            className="absolute inset-0 h-full w-full object-cover opacity-92 contrast-[1.08] saturate-[1.08]"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-white/22 via-white/15 to-primary-dark/20" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_34%,rgba(0,0,0,0.14),rgba(0,0,0,0.58)_72%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/58 via-black/50 to-black/68" />
         </>
       )}
 
@@ -21,15 +22,18 @@ export default function PageHero({ title, subtitle, backgroundImage, backgroundA
       </div>
 
       <div className="relative mx-auto max-w-6xl">
-        <p data-animate="down" className="reveal text-sm text-accent-bright">
+        <p data-animate="down" className="reveal text-sm text-white/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]">
           <Link to="/" className="hover:text-accent-green">
             Home
           </Link>{' '}
-          <span className="mx-2 text-border">&gt;</span>
+          <span className="mx-2 text-white/70">&gt;</span>
           <span>{title}</span>
         </p>
 
-        <h1 data-animate="up" className="reveal mt-5 font-heading text-4xl text-text-primary sm:text-5xl">
+        <h1
+          data-animate="up"
+          className="reveal mt-5 font-heading text-4xl text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.55)] sm:text-5xl"
+        >
           {title}
         </h1>
 
@@ -38,7 +42,7 @@ export default function PageHero({ title, subtitle, backgroundImage, backgroundA
         <p
           data-animate="up"
           data-delay="220"
-          className="reveal mt-6 max-w-3xl text-base leading-relaxed text-text-secondary sm:text-lg"
+          className="reveal mt-6 max-w-3xl text-base leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-lg"
         >
           {subtitle}
         </p>

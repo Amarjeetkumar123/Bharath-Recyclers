@@ -19,7 +19,7 @@ export default function RotatingBanner() {
   }, [])
 
   return (
-    <div className="rounded-3xl border border-border bg-surface px-6 py-14 text-center">
+    <div className="rounded-3xl border border-[#9fbeaa] bg-[#f7fbf7] px-6 py-14 text-center shadow-[0_0_0_1px_rgba(35,177,96,0.14),0_14px_30px_rgba(11,31,20,0.09)]">
       <p className="font-heading text-2xl text-text-primary sm:text-3xl lg:text-4xl">
         We are leading{' '}
         <span key={WORDS[index]} className="word-swap inline-block text-accent-green">

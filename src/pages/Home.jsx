@@ -13,6 +13,12 @@ import { Link } from 'react-router-dom'
 import aboutIntroImage from '../assets/e-waste-mart-about-intro1-removebg-preview.png'
 import awarenessImage from '../assets/robot-with-trash-recycle-symbol-min-scaled-1-1024x569.jpg'
 import corporateImage from '../assets/commercial-garbage-bin-1024x683.jpg'
+import cableRecyclingImage from '../assets/searvice-page-Cables-Recycling.webp'
+import pickupServiceImage from '../assets/service-page-door-to-door-recycling.webp'
+import serviceBatteryImage from '../assets/service-page-batteries.webp'
+import serviceEwasteImage from '../assets/service-page-ewaste-aspect-ratio-2000-1200-1024x614-1.webp'
+import serviceItadImage from '../assets/service-page-IT-asset-disposition.webp'
+import serviceShreddingImage from '../assets/service-page-secure-hard-drive-data-destruction.webp'
 import heroSlideOne from '../assets/hero-e-waste-slide-1.webp'
 import heroSlideTwo from '../assets/hero-e-waste-slide-2-scaled.webp'
 import heroSlideThree from '../assets/hero-e-waste-slide-3.webp'
@@ -60,21 +66,29 @@ const SERVICES = [
     icon: Recycle,
     title: 'Electrical & Electronic Recycling',
     description: 'Hazardous materials like lead, mercury, cadmium are safely handled and recovered.',
+    image: serviceEwasteImage,
+    imageAlt: 'Electrical and electronic waste sorted for recycling',
   },
   {
     icon: HardDrive,
     title: 'Hard Disk Shredding',
     description: 'Certified data destruction for strict security compliance and peace of mind.',
+    image: serviceShreddingImage,
+    imageAlt: 'Secure hard disk shredding for data destruction',
   },
   {
     icon: ShieldCheck,
     title: 'IT Asset Disposition (ITAD)',
     description: 'Full lifecycle IT asset assessment, data sanitization and value recovery.',
+    image: serviceItadImage,
+    imageAlt: 'IT asset disposition workflow and secure handling',
   },
   {
     icon: BatteryCharging,
     title: 'Battery Recycling',
     description: 'Safe and compliant disposal of lithium, lead-acid and mixed battery types.',
+    image: serviceBatteryImage,
+    imageAlt: 'Battery collection and recycling process',
   },
 ]
 
@@ -139,7 +153,7 @@ export default function HomePage() {
   }, [prefersReducedMotion])
 
   return (
-    <div className="page-shell">
+    <div className="page-shell bg-[#e5efe6] text-[#10251a]">
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-20 pt-44 sm:px-6 lg:px-8">
         <div className="absolute inset-0">
           {HERO_SLIDES.map((slide, index) => (
@@ -226,7 +240,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="about-intro" className="px-4 py-24 sm:px-6 lg:px-8">
+      <section id="about-intro" className="border-t border-[#c6dac9] bg-[#e7f2e8] px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center">
           <div data-animate="left" className="reveal">
             <p className="text-sm tracking-[0.18em] text-accent-green">WHO WE ARE</p>
@@ -262,7 +276,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-t border-[#c6dac9] bg-[#f4f9f4] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div data-animate="down" className="reveal text-center">
             <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">We Handle All Categories</h2>
@@ -274,7 +288,7 @@ export default function HomePage() {
                 key={item.title}
                 data-animate="down"
                 data-delay={index * 120}
-                className="reveal rounded-2xl border border-border bg-surface-2 p-6 transition hover:-translate-y-1 hover:border-accent-green hover:shadow-[0_0_30px_rgba(74,222,128,0.18)]"
+                className="reveal rounded-2xl border border-[#9fbeaa] bg-[#edf5ee] p-6 shadow-[0_0_0_1px_rgba(35,177,96,0.14),0_12px_28px_rgba(11,31,20,0.08)] transition hover:-translate-y-1 hover:border-accent-green hover:shadow-[0_0_0_2px_rgba(35,177,96,0.32),0_0_30px_rgba(74,222,128,0.18)]"
               >
                 <div className="border-l-4 border-accent-green pl-4">
                   <img src={item.icon} alt={item.iconAlt} className="h-12 w-12 object-contain" loading="lazy" />
@@ -287,16 +301,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-t border-[#c6dac9] bg-[#e3eee4] px-4 py-20 sm:px-6 lg:px-8">
         <div data-animate="up" className="reveal mx-auto max-w-7xl">
           <RotatingBanner />
         </div>
       </section>
 
-      <section className="bg-surface px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-t border-[#c6dac9] bg-[#f4f9f4] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <div data-animate="left" className="reveal">
-            <h2 className="font-heading text-3xl leading-tight text-accent-green sm:text-4xl">
+            <h2 className="font-heading text-3xl leading-tight text-accent-bright sm:text-4xl">
               Broken Devices? Don&apos;t Dump &apos;Em – Recycle for a Greener Future!
             </h2>
             <p className="mt-5 leading-relaxed text-text-secondary">
@@ -307,7 +321,7 @@ export default function HomePage() {
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="mt-7 inline-flex rounded-full bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f] transition hover:-translate-y-0.5"
+              className="mt-7 inline-flex rounded-full border border-accent-green/70 bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f] shadow-[0_0_0_1px_rgba(35,177,96,0.3),0_12px_24px_rgba(11,31,20,0.2)] transition hover:-translate-y-0.5 hover:shadow-[0_0_0_2px_rgba(35,177,96,0.42),0_0_26px_rgba(35,177,96,0.25)]"
             >
               WhatsApp Us
             </a>
@@ -324,7 +338,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-24 sm:px-6 lg:px-8">
+      <section className="border-t border-[#c6dac9] bg-[#e7f2e8] px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div data-animate="down" className="reveal text-center">
             <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Our Services</h2>
@@ -337,10 +351,18 @@ export default function HomePage() {
                 key={service.title}
                 data-animate="up"
                 data-delay={index * 120}
-                className="reveal rounded-2xl border border-border bg-surface p-6 transition hover:-translate-y-2 hover:border-accent-green"
+                className="reveal rounded-2xl border border-[#9fbeaa] bg-[#f7fbf7] p-6 shadow-[0_0_0_1px_rgba(35,177,96,0.12),0_12px_26px_rgba(11,31,20,0.08)] transition hover:-translate-y-2 hover:border-accent-green hover:shadow-[0_0_0_2px_rgba(35,177,96,0.3),0_0_28px_rgba(35,177,96,0.17)]"
               >
-                <service.icon className="h-8 w-8 text-accent-green" />
-                <h3 className="mt-5 font-heading text-xl text-text-primary">{service.title}</h3>
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  loading="lazy"
+                  className="h-40 w-full rounded-xl border border-[#9fbeaa] object-cover"
+                />
+                <div className="mt-5 flex items-center gap-3">
+                  <service.icon className="h-8 w-8 text-accent-green" />
+                  <h3 className="font-heading text-xl text-text-primary">{service.title}</h3>
+                </div>
                 <p className="mt-3 text-sm leading-relaxed text-text-secondary">{service.description}</p>
                 <a
                   href={BUSINESS.WHATSAPP}
@@ -356,7 +378,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface px-4 py-24 sm:px-6 lg:px-8">
+      <section className="border-t border-[#c6dac9] bg-[#f4f9f4] px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div data-animate="down" className="reveal text-center">
             <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">What Can You Recycle With Us?</h2>
@@ -368,9 +390,9 @@ export default function HomePage() {
                 key={device}
                 data-animate="up"
                 data-delay={(index + 1) * 100}
-                className="reveal rounded-2xl border border-border bg-surface-2 p-4 text-center transition hover:border-accent-green hover:bg-accent-green/10"
+                className="reveal rounded-2xl border border-[#9fbeaa] bg-[#edf5ee] p-4 text-center shadow-[0_0_0_1px_rgba(35,177,96,0.12),0_10px_22px_rgba(11,31,20,0.07)] transition hover:border-accent-green hover:bg-accent-green/10 hover:shadow-[0_0_0_2px_rgba(35,177,96,0.32),0_0_24px_rgba(35,177,96,0.16)]"
               >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-border bg-surface text-2xl">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#9fbeaa] bg-[#f7fbf7] text-2xl">
                   {deviceIcons[device] || '♻️'}
                 </div>
                 <p className="mt-3 font-heading text-sm text-text-primary">{device}</p>
@@ -380,10 +402,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-24 sm:px-6 lg:px-8">
+      <section className="border-t border-[#c6dac9] bg-[#e7f2e8] px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
-          <div data-animate="left" className="reveal rounded-3xl border border-border bg-surface p-7">
-            <h3 className="font-heading text-2xl text-text-primary">Cables Recycling</h3>
+          <div
+            data-animate="left"
+            className="reveal rounded-3xl border border-[#9fbeaa] bg-[#f7fbf7] p-7 shadow-[0_0_0_1px_rgba(35,177,96,0.14),0_14px_28px_rgba(11,31,20,0.08)]"
+          >
+            <img
+              src={cableRecyclingImage}
+              alt="Cable bundles prepared for compliant recycling"
+              loading="lazy"
+              className="h-52 w-full rounded-2xl border border-[#9fbeaa] object-cover"
+            />
+            <h3 className="mt-6 font-heading text-2xl text-text-primary">Cables Recycling</h3>
             <ul className="mt-5 space-y-3 text-sm text-text-secondary">
               {cableTypes.map(([label, description]) => (
                 <li key={label}>
@@ -394,8 +425,17 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <div data-animate="right" className="reveal rounded-3xl border border-border bg-surface p-7">
-            <h3 className="font-heading text-2xl text-text-primary">Door-to-Door Pickup</h3>
+          <div
+            data-animate="right"
+            className="reveal rounded-3xl border border-[#9fbeaa] bg-[#f7fbf7] p-7 shadow-[0_0_0_1px_rgba(35,177,96,0.14),0_14px_28px_rgba(11,31,20,0.08)]"
+          >
+            <img
+              src={pickupServiceImage}
+              alt="Door-to-door e-waste pickup service truck and collection workflow"
+              loading="lazy"
+              className="h-52 w-full rounded-2xl border border-[#9fbeaa] object-cover"
+            />
+            <h3 className="mt-6 font-heading text-2xl text-text-primary">Door-to-Door Pickup</h3>
             <ul className="mt-5 space-y-3 text-sm text-text-secondary">
               {pickupTypes.map(([label, description]) => (
                 <li key={label}>
@@ -408,32 +448,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-gradient-to-r from-surface to-surface-2 px-4 py-20 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-t border-[#c6dac9] bg-gradient-to-r from-[#eef6ef] to-[#dce9de] px-4 py-20 sm:px-6 lg:px-8">
         <img
           src={corporateImage}
           alt="Corporate e-waste collection bins and office waste management"
-          className="absolute inset-0 h-full w-full object-cover opacity-42"
+          className="absolute inset-0 h-full w-full object-cover opacity-38"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-white/18" />
+        <div className="absolute inset-0 bg-[#0f2218]/44" />
         <div data-animate="up" className="reveal relative mx-auto max-w-5xl text-center">
-          <Building2 className="mx-auto h-10 w-10 text-accent-gold" />
-          <h2 className="mt-4 font-heading text-3xl text-text-primary sm:text-4xl">CORPORATE AND GOVERNMENT OFFICES</h2>
-          <p className="mt-5 leading-relaxed text-text-secondary">
+          <Building2 className="mx-auto h-10 w-10 text-[#f4d887]" />
+          <h2 className="mt-4 font-heading text-3xl text-white sm:text-4xl">CORPORATE AND GOVERNMENT OFFICES</h2>
+          <p className="mt-5 leading-relaxed text-white/90">
             From small businesses to large corporations, government offices and healthcare centers, IT equipment
             disposition is complex and high-risk. Our one-stop IT asset disposition and recovery service ensures strict
             data security and compliance with environmental regulations.
           </p>
           <Link
             to="/contact"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f]"
+            className="mt-7 inline-flex items-center gap-2 rounded-full border border-accent-green/70 bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f] shadow-[0_0_0_1px_rgba(35,177,96,0.3),0_12px_24px_rgba(11,31,20,0.2)]"
           >
             Contact Us Today <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
 
-      <section className="bg-surface px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-t border-[#c6dac9] bg-[#f4f9f4] px-4 py-20 sm:px-6 lg:px-8">
         <div data-animate="up" className="reveal mx-auto max-w-4xl text-center">
           <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">How can we help you today?</h2>
           <p className="mt-5 text-text-secondary">
@@ -444,14 +484,14 @@ export default function HomePage() {
             href={BUSINESS.WHATSAPP}
             target="_blank"
             rel="noreferrer"
-            className="glow-green mt-8 inline-flex rounded-full bg-accent-green px-8 py-3 text-base font-semibold text-[#0c1a0f]"
+            className="glow-green mt-8 inline-flex rounded-full border border-accent-green/70 bg-accent-green px-8 py-3 text-base font-semibold text-[#0c1a0f] shadow-[0_0_0_1px_rgba(35,177,96,0.3),0_12px_24px_rgba(11,31,20,0.2)]"
           >
             WhatsApp Us
           </a>
         </div>
       </section>
 
-      <section className="border-t border-accent-green/40 bg-accent-green/10 px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-t border-accent-green/45 bg-[#d7e8da] px-4 py-20 sm:px-6 lg:px-8">
         <div data-animate="up" className="reveal mx-auto max-w-6xl text-center">
           <Truck className="mx-auto h-10 w-10 text-accent-green" />
           <h2 className="mt-4 font-heading text-3xl leading-tight text-text-primary sm:text-4xl">
@@ -463,13 +503,13 @@ export default function HomePage() {
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-primary-dark px-6 py-3 font-semibold text-accent-green"
+              className="rounded-full border border-[#9fbeaa] bg-primary-dark px-6 py-3 font-semibold text-accent-green shadow-[0_0_0_1px_rgba(35,177,96,0.24),0_10px_24px_rgba(11,31,20,0.16)]"
             >
               Schedule Pickup
             </a>
             <a
               href={`tel:${BUSINESS.PHONE_1}`}
-              className="rounded-full border border-accent-green px-6 py-3 font-semibold text-text-primary"
+              className="rounded-full border border-accent-green/80 bg-[#edf5ee] px-6 py-3 font-semibold text-text-primary shadow-[0_0_0_1px_rgba(35,177,96,0.2),0_10px_24px_rgba(11,31,20,0.12)]"
             >
               Call Us Now
             </a>

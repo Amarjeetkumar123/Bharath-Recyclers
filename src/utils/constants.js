@@ -7,7 +7,6 @@ export const BUSINESS = {
   ACTIVITY: 'Trading',
   LOCATION: 'Bengaluru, Karnataka',
   PHONE_1: '9740883996',
-  PHONE_2: '9036373001',
   EMAIL_1: 'support@bharathrecyclers.com',
   EMAIL_2: 'info@bharathrecyclers.com',
   WHATSAPP: 'https://wa.me/919740883996?text=Hello%20I%20need%20support',

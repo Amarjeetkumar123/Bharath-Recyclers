@@ -52,7 +52,7 @@ export default function Navbar({ onOpenEnquiry }) {
               <Recycle className="mt-0.5 h-6 w-6 text-accent-green" />
               <div>
                 <p className="font-heading text-sm text-accent-green sm:text-base">BHARATH RECYCLERS</p>
-                <p className="text-[10px] uppercase tracking-[0.16em] text-[#224532] sm:text-[11px]">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-[#173827] sm:text-[11px]">
                   {BUSINESS.TRADE_NAME}
                 </p>
               </div>

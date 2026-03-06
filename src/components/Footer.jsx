@@ -51,7 +51,6 @@ export default function Footer() {
             <h3 className="font-heading text-lg text-text-primary">Contact Info</h3>
             <ul className="mt-4 space-y-2 text-sm text-text-secondary">
               <li>Phone: {BUSINESS.PHONE_1}</li>
-              <li>Phone: {BUSINESS.PHONE_2}</li>
               <li>Email: {BUSINESS.EMAIL_1}</li>
               <li>Email: {BUSINESS.EMAIL_2}</li>
               <li>Address: {BUSINESS.LOCATION}</li>

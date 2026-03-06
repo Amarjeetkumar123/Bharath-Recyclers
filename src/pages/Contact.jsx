@@ -7,7 +7,6 @@ import { BUSINESS } from '../utils/constants.js'
 
 const CONTACT_CARDS = [
   { icon: PhoneCall, label: 'Primary', value: BUSINESS.PHONE_1 },
-  { icon: PhoneCall, label: 'Secondary', value: BUSINESS.PHONE_2 },
   { icon: Mail, label: 'Email 1', value: BUSINESS.EMAIL_1 },
   { icon: Mail, label: 'Email 2', value: BUSINESS.EMAIL_2 },
   { icon: MapPin, label: 'Address', value: `${BUSINESS.LOCATION}, India` },
