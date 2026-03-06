@@ -25,12 +25,12 @@ export default function Navbar({ onOpenEnquiry }) {
 
   const navLinkClass = ({ isActive }) =>
     `relative text-sm font-medium uppercase tracking-[0.15em] transition ${
-      isActive ? 'text-accent-green after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:bg-accent-green after:shadow-[0_0_12px_rgba(74,222,128,0.8)]' : 'text-text-secondary hover:text-text-primary'
+      isActive ? 'text-accent-bright after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:bg-accent-green after:shadow-[0_0_12px_rgba(74,222,128,0.8)]' : 'text-[#13281c] hover:text-accent-bright'
     }`
 
   return (
     <header className="fixed inset-x-0 top-0 z-[100]">
-      <div className="marquee hidden border-b border-border/80 bg-surface py-2 text-xs tracking-[0.12em] text-accent-gold lg:block">
+      <div className="marquee hidden border-b border-accent-green/45 bg-[#0f2218] py-2 text-xs tracking-[0.12em] text-white lg:block">
         <div className="marquee-track">
           <span>{INFO_TEXT}</span>
           <span>{INFO_TEXT}</span>
@@ -42,8 +42,8 @@ export default function Navbar({ onOpenEnquiry }) {
       <div
         className={`border-b transition ${
           scrolled
-            ? 'border-accent-green/60 bg-[rgba(248,252,248,0.95)] backdrop-blur-[20px]'
-            : 'border-border bg-primary-dark/92'
+            ? 'border-accent-green/65 bg-primary-dark/98 shadow-[0_8px_22px_rgba(0,0,0,0.14)] backdrop-blur-[20px]'
+            : 'border-border/90 bg-primary-dark/95'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
@@ -52,7 +52,7 @@ export default function Navbar({ onOpenEnquiry }) {
               <Recycle className="mt-0.5 h-6 w-6 text-accent-green" />
               <div>
                 <p className="font-heading text-sm text-accent-green sm:text-base">BHARATH RECYCLERS</p>
-                <p className="text-[10px] uppercase tracking-[0.16em] text-text-secondary sm:text-[11px]">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-[#224532] sm:text-[11px]">
                   {BUSINESS.TRADE_NAME}
                 </p>
               </div>
@@ -71,7 +71,7 @@ export default function Navbar({ onOpenEnquiry }) {
             <button
               type="button"
               onClick={onOpenEnquiry}
-              className="rounded-full border border-border px-4 py-2 text-sm text-text-primary transition hover:border-accent-green"
+              className="rounded-full border border-[#9fbeaa] bg-surface px-4 py-2 text-sm text-[#0a1710] transition hover:border-accent-green"
             >
               Enquiry
             </button>
@@ -89,7 +89,7 @@ export default function Navbar({ onOpenEnquiry }) {
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            className="rounded-lg border border-border p-2 text-text-primary transition hover:border-accent-green lg:hidden"
+            className="rounded-lg border border-[#9fbeaa] bg-surface p-2 text-[#0a1710] transition hover:border-accent-green lg:hidden"
             aria-label="Toggle menu"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

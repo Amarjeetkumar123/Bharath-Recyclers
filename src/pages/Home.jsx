@@ -8,11 +8,15 @@ import {
   ShieldCheck,
   Truck,
 } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import aboutIntroImage from '../assets/e-waste-mart-about-intro1-removebg-preview.png'
 import awarenessImage from '../assets/robot-with-trash-recycle-symbol-min-scaled-1-1024x569.jpg'
 import corporateImage from '../assets/commercial-garbage-bin-1024x683.jpg'
-import heroSlide from '../assets/hero-e-waste-slide-1.webp'
+import heroSlideOne from '../assets/hero-e-waste-slide-1.webp'
+import heroSlideTwo from '../assets/hero-e-waste-slide-2-scaled.webp'
+import heroSlideThree from '../assets/hero-e-waste-slide-3.webp'
+import heroSlideFour from '../assets/hero-A-massive-pile-of-electronic-waste-including-old-computers-smartphones-circuit-boards-and-tangled-cables.-The-scene-is-cluttered-with-broken-keybo-slide-4.webp'
 import biomedicalIcon from '../assets/Biomedical_Icon.png'
 import hazardousIcon from '../assets/Hazardous_icon.png'
 import municipalIcon from '../assets/Municipal_icon.png'
@@ -107,24 +111,59 @@ const pickupTypes = [
   ['Electronics', 'All major household and office e-waste categories.'],
 ]
 
+const HERO_SLIDES = [
+  { src: heroSlideOne, alt: 'Stacked electronic waste at an industrial collection site' },
+  { src: heroSlideTwo, alt: 'Organized e-waste containers ready for recycling and sorting' },
+  { src: heroSlideThree, alt: 'Electronic waste recycling operations and handling process' },
+  { src: heroSlideFour, alt: 'Large e-waste pile highlighting urgent responsible disposal needs' },
+]
+
 export default function HomePage() {
   useScrollAnimation()
+  const prefersReducedMotion = useMemo(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    [],
+  )
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      return undefined
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)
+    }, 5200)
+
+    return () => window.clearInterval(timer)
+  }, [prefersReducedMotion])
 
   return (
     <div className="page-shell">
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-20 pt-44 sm:px-6 lg:px-8">
-        <img
-          src={heroSlide}
-          alt="E-waste collection and recycling background"
-          className="absolute inset-0 h-full w-full object-cover opacity-52"
-        />
-        <ParticleCanvas />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/16 via-primary-dark/16 to-primary-dark/24" />
+        <div className="absolute inset-0">
+          {HERO_SLIDES.map((slide, index) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              className={`absolute inset-0 h-full w-full object-cover contrast-[1.08] saturate-[1.08] transition-all duration-[1400ms] ease-in-out ${
+                index === activeSlide ? 'scale-100 opacity-92' : 'scale-[1.03] opacity-0'
+              }`}
+            />
+          ))}
+        </div>
+        <div className="absolute inset-0 opacity-32">
+          <ParticleCanvas />
+        </div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_34%,rgba(0,0,0,0.14),rgba(0,0,0,0.58)_72%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/58 via-black/50 to-black/68" />
 
-        <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
+        <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-8">
           <p
             data-animate="down"
-            className="reveal mb-5 rounded-full border border-accent-green/40 bg-surface/80 px-4 py-2 text-xs tracking-[0.14em] text-accent-bright sm:text-sm"
+            className="reveal is-visible mb-5 rounded-full border border-[#9fbeaa] bg-primary-dark px-4 py-2 text-xs tracking-[0.2em] text-[#0a1710] shadow-[0_10px_28px_rgba(0,0,0,0.38)] sm:text-sm"
           >
             MSME Certified | GST Registered | Bengaluru
           </p>
@@ -135,13 +174,15 @@ export default function HomePage() {
                 'Give Your E-Waste a Second Life –',
                 'Recycle for a Sustainable Tomorrow!',
               ]}
+              className="text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.55)]"
+              accentClassName="text-[#58ea98]"
             />
           </div>
 
           <p
             data-animate="up"
             data-delay="180"
-            className="reveal mt-6 max-w-3xl text-base leading-relaxed text-text-secondary sm:text-lg"
+            className="reveal mt-6 max-w-3xl text-base leading-relaxed text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-lg"
           >
             Bharath Recyclers — Bengaluru&apos;s trusted partner for safe, certified and environmentally
             responsible e-waste recycling.
@@ -152,24 +193,24 @@ export default function HomePage() {
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="glow-green rounded-full bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f] transition hover:-translate-y-0.5"
+              className="glow-green rounded-full bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f] shadow-[0_8px_26px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 hover:brightness-110"
             >
               Schedule Pickup
             </a>
             <a
               href="#about-intro"
-              className="rounded-full border border-accent-green px-6 py-3 font-semibold text-accent-bright transition hover:bg-accent-green/10"
+              className="rounded-full border border-[#9fbeaa] bg-primary-dark px-6 py-3 font-semibold text-[#0a1710] shadow-[0_8px_26px_rgba(0,0,0,0.35)] transition hover:bg-surface-2"
             >
               Learn More <span aria-hidden="true">↓</span>
             </a>
           </div>
 
-          <a href="#about-intro" className="mt-14 inline-flex animate-bounce text-accent-green" aria-label="Scroll">
+          <a href="#about-intro" className="mt-14 inline-flex animate-bounce text-white" aria-label="Scroll">
             <ArrowDown />
           </a>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 border-y border-border bg-primary-dark/95 py-3 text-accent-gold">
+        <div className="absolute bottom-0 left-0 right-0 border-y border-accent-green/35 bg-[#0f2218]/95 py-3 text-white">
           <div className="marquee">
             <div className="marquee-track text-xs uppercase tracking-[0.2em] sm:text-sm">
               <span>India: 5th Largest E-Waste Producer</span>

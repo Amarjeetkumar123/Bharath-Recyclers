@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
-export default function TypewriterHeadline({ lines }) {
+export default function TypewriterHeadline({ lines, className = '', accentClassName = 'text-accent-green' }) {
   const fullText = useMemo(() => lines.join('\n'), [lines])
   const prefersReducedMotion = useMemo(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -30,10 +30,10 @@ export default function TypewriterHeadline({ lines }) {
   const isTyping = index < fullText.length
 
   return (
-    <h1 className="font-heading text-4xl leading-tight text-text-primary sm:text-5xl lg:text-6xl">
+    <h1 className={`font-heading text-4xl leading-tight text-text-primary sm:text-5xl lg:text-6xl ${className}`}>
       <span>{lineOne}</span>
       <br />
-      <span className="text-accent-green">{lineTwo}</span>
+      <span className={accentClassName}>{lineTwo}</span>
       {isTyping && <span className="type-cursor" />}
     </h1>
   )
