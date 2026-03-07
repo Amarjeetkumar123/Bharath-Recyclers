@@ -120,7 +120,7 @@ export default function ServicesPage() {
                   />
 
                   <div className="p-7 md:p-9">
-                    <Icon className="h-9 w-9 text-accent-green" />
+                    <Icon className="h-9 w-9 text-primary" />
                     <h3 className="mt-4 font-heading text-3xl text-text-primary">{service.title}</h3>
                     <p className="mt-4 leading-relaxed text-text-secondary">{service.description}</p>
                     <ul className="mt-5 list-disc space-y-2 pl-4 text-sm text-text-secondary">
@@ -132,7 +132,7 @@ export default function ServicesPage() {
                       href={BUSINESS.WHATSAPP}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-6 inline-flex items-center gap-2 text-accent-green hover:text-accent-bright"
+                      className="mt-6 inline-flex items-center gap-2 text-primary hover:text-primary-hover"
                     >
                       WhatsApp for This Service <ArrowRight className="h-4 w-4" />
                     </a>
@@ -146,13 +146,13 @@ export default function ServicesPage() {
 
       <section className="bg-surface px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:items-center">
-          <div data-animate="left" className="reveal rounded-3xl border border-border bg-surface-2 p-7">
+          <div data-animate="left" className="reveal rounded-3xl border border-border bg-surface-soft p-7">
             <h3 className="font-heading text-3xl text-text-primary">Cables Recycling</h3>
             <p className="mt-3 text-text-secondary">We collect and process all major cable categories responsibly.</p>
             <ul className="mt-5 space-y-3 text-sm text-text-secondary">
               {cableTypes.map(([name, detail]) => (
                 <li key={name}>
-                  <span className="font-semibold text-accent-bright">{name}: </span>
+                  <span className="font-semibold text-primary-hover">{name}: </span>
                   {detail}
                 </li>
               ))}
@@ -181,11 +181,11 @@ export default function ServicesPage() {
           </div>
           <div data-animate="right" className="reveal rounded-3xl border border-border bg-surface p-7">
             <h3 className="font-heading text-3xl text-text-primary">Door-to-Door Pickup</h3>
-            <p className="mt-3 text-accent-green">FREE pickup service available across Bengaluru.</p>
+            <p className="mt-3 text-primary">FREE pickup service available across Bengaluru.</p>
             <ul className="mt-5 space-y-3 text-sm text-text-secondary">
               {pickupTypes.map(([name, detail]) => (
                 <li key={name}>
-                  <span className="font-semibold text-accent-bright">{name}: </span>
+                  <span className="font-semibold text-primary-hover">{name}: </span>
                   {detail}
                 </li>
               ))}
@@ -205,7 +205,7 @@ export default function ServicesPage() {
                 key={device}
                 data-animate="up"
                 data-delay={(index + 1) * 80}
-                className="reveal rounded-2xl border border-border bg-surface-2 p-4 text-center"
+                className="reveal rounded-2xl border border-border bg-surface-soft p-4 text-center"
               >
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border text-xl">
                   {acceptIcons[device] || '♻️'}
@@ -218,7 +218,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <div data-animate="up" className="reveal mx-auto max-w-6xl rounded-3xl border border-accent-green/30 bg-accent-green/10 p-8 text-center">
+        <div data-animate="up" className="reveal mx-auto max-w-6xl rounded-3xl border border-primary/30 bg-primary/10 p-8 text-center">
           <h3 className="font-heading text-3xl text-text-primary">Ready to Recycle?</h3>
           <p className="mt-3 text-text-secondary">Schedule your free doorstep pickup now.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
@@ -226,13 +226,13 @@ export default function ServicesPage() {
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f]"
+              className="btn-primary"
             >
               WhatsApp Us
             </a>
             <a
               href={`tel:${BUSINESS.PHONE_1}`}
-              className="rounded-full border border-accent-green px-6 py-3 text-accent-bright"
+              className="inline-flex items-center justify-center rounded-xl border border-primary px-6 py-3 font-semibold text-primary-hover transition-colors hover:bg-primary/10"
             >
               Call Us
             </a>

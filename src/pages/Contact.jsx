@@ -35,7 +35,7 @@ export default function ContactPage() {
                 data-delay={index * 90}
                 className="reveal flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 transition hover:-translate-y-0.5"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-green/15 text-accent-green">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
                   <card.icon className="h-5 w-5" />
                 </div>
                 <div>
@@ -47,13 +47,13 @@ export default function ContactPage() {
 
             <div data-animate="left" data-delay="580" className="reveal rounded-2xl border border-border bg-surface p-5">
               <p className="text-sm leading-relaxed text-text-secondary">
-                <span className="text-accent-bright">GSTIN:</span> {BUSINESS.GSTIN}
+                <span className="text-primary-hover">GSTIN:</span> {BUSINESS.GSTIN}
                 <br />
-                <span className="text-accent-bright">Trade Name:</span> {BUSINESS.TRADE_NAME}
+                <span className="text-primary-hover">Trade Name:</span> {BUSINESS.TRADE_NAME}
                 <br />
-                <span className="text-accent-bright">Proprietor:</span> {BUSINESS.OWNER}
+                <span className="text-primary-hover">Proprietor:</span> {BUSINESS.OWNER}
                 <br />
-                <span className="text-accent-bright">MSME:</span> {BUSINESS.MSME} | Major Activity: {BUSINESS.ACTIVITY}
+                <span className="text-primary-hover">MSME:</span> {BUSINESS.MSME} | Major Activity: {BUSINESS.ACTIVITY}
               </p>
             </div>
           </div>
@@ -64,7 +64,7 @@ export default function ContactPage() {
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex rounded-full border border-accent-green px-5 py-2.5 text-sm text-accent-bright"
+              className="mt-4 inline-flex items-center justify-center rounded-xl border border-primary px-5 py-2.5 text-sm font-semibold text-primary-hover transition-colors hover:bg-primary/10"
             >
               Or reach us directly on WhatsApp →
             </a>
@@ -74,7 +74,7 @@ export default function ContactPage() {
 
       <section className="bg-surface px-4 py-20 sm:px-6 lg:px-8">
         <div data-animate="up" className="reveal mx-auto max-w-4xl text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-500/20 text-green-400">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/20 text-primary-hover">
             <PhoneCall className="h-8 w-8" />
           </div>
           <h2 className="mt-5 font-heading text-3xl text-text-primary sm:text-4xl">Chat With Us on WhatsApp</h2>
@@ -83,7 +83,7 @@ export default function ContactPage() {
             href={BUSINESS.WHATSAPP}
             target="_blank"
             rel="noreferrer"
-            className="glow-green mt-7 inline-flex rounded-full bg-green-500 px-7 py-3 font-semibold text-[#0c1a0f]"
+            className="btn-primary glow-green mt-7"
           >
             Open WhatsApp
           </a>

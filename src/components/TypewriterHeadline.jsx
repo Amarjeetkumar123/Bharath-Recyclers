@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
-export default function TypewriterHeadline({ lines, className = '', accentClassName = 'text-accent-green' }) {
+export default function TypewriterHeadline({ lines, className = '', accentClassName = 'text-primary' }) {
   const fullText = useMemo(() => lines.join('\n'), [lines])
   const prefersReducedMotion = useMemo(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,

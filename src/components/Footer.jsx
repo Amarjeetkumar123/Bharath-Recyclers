@@ -11,13 +11,13 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-border bg-[#f0f8f1] px-4 pb-6 pt-16 sm:px-6 lg:px-8">
+    <footer className="relative z-10 border-t border-border bg-background px-4 pb-6 pt-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2">
-              <Recycle className="h-6 w-6 text-accent-green" />
-              <p className="font-heading text-lg text-accent-green">BHARATH RECYCLERS</p>
+              <Recycle className="h-6 w-6 text-primary" />
+              <p className="font-heading text-lg text-primary">BHARATH RECYCLERS</p>
             </div>
             <p className="mt-3 text-sm text-text-secondary">Recycle Today, Protect Tomorrow</p>
             <div className="mt-5 flex gap-2">
@@ -26,7 +26,7 @@ export default function Footer() {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="rounded-full border border-border bg-surface p-2.5 text-text-secondary transition hover:border-accent-green hover:text-accent-green hover:shadow-[0_0_20px_rgba(74,222,128,0.3)]"
+                  className="rounded-full border border-border bg-surface p-2.5 text-text-secondary transition hover:border-primary hover:text-primary hover:shadow-[0_0_20px_rgba(34,165,89,0.3)]"
                 >
                   <social.icon className="h-4 w-4" />
                 </a>
@@ -39,7 +39,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2 text-sm text-text-secondary">
               {NAV_LINKS.map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="hover:text-accent-green">
+                  <Link to={link.path} className="hover:text-primary">
                     {link.label}
                   </Link>
                 </li>
@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-border pt-5 text-center text-xs uppercase tracking-[0.12em] text-text-secondary">
-          ©2025 Bharath Recyclers | {BUSINESS.TRADE_NAME}. All Rights Reserved.
+          ©2026 Bharath Recyclers | {BUSINESS.TRADE_NAME}. All Rights Reserved.
         </div>
       </div>
     </footer>

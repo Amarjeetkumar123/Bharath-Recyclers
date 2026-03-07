@@ -12,8 +12,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import aboutIntroImage from '../assets/e-waste-mart-about-intro1-removebg-preview.png'
 import awarenessImage from '../assets/robot-with-trash-recycle-symbol-min-scaled-1-1024x569.jpg'
-import corporateImage from '../assets/commercial-garbage-bin-1024x683.jpg'
+import goGreenImage from '../assets/go-green-in-2025-banner.jpg'
 import cableRecyclingImage from '../assets/searvice-page-Cables-Recycling.webp'
+import materialAcceptImage from '../assets/material-we-accept-image.png'
 import pickupServiceImage from '../assets/service-page-door-to-door-recycling.webp'
 import serviceBatteryImage from '../assets/service-page-batteries.webp'
 import serviceEwasteImage from '../assets/service-page-ewaste-aspect-ratio-2000-1200-1024x614-1.webp'
@@ -28,7 +29,6 @@ import hazardousIcon from '../assets/Hazardous_icon.png'
 import municipalIcon from '../assets/Municipal_icon.png'
 import recyclingIcon from '../assets/Recycling_Icon.png'
 import ParticleCanvas from '../components/ParticleCanvas.jsx'
-import PlaceholderArt from '../components/PlaceholderArt.jsx'
 import RotatingBanner from '../components/RotatingBanner.jsx'
 import TypewriterHeadline from '../components/TypewriterHeadline.jsx'
 import useScrollAnimation from '../hooks/useScrollAnimation.js'
@@ -125,6 +125,24 @@ const pickupTypes = [
   ['Electronics', 'All major household and office e-waste categories.'],
 ]
 
+const VALUE_PILLARS = [
+  {
+    icon: Truck,
+    title: 'Free Pickup',
+    text: 'Doorstep collection across Bengaluru with scheduled slots.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Data Safety',
+    text: 'Sanitization and shredding workflows with traceable handling.',
+  },
+  {
+    icon: Recycle,
+    title: 'Circular Recovery',
+    text: 'Recovered materials routed back into responsible manufacturing.',
+  },
+]
+
 const HERO_SLIDES = [
   { src: heroSlideOne, alt: 'Stacked electronic waste at an industrial collection site' },
   { src: heroSlideTwo, alt: 'Organized e-waste containers ready for recycling and sorting' },
@@ -153,7 +171,7 @@ export default function HomePage() {
   }, [prefersReducedMotion])
 
   return (
-    <div className="page-shell bg-[#e5efe6] text-[#10251a]">
+    <div className="page-shell bg-background text-text-primary">
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-20 pt-44 sm:px-6 lg:px-8">
         <div className="absolute inset-0">
           {HERO_SLIDES.map((slide, index) => (
@@ -177,7 +195,7 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-8">
           <p
             data-animate="down"
-            className="reveal is-visible mb-5 rounded-full border border-[#9fbeaa] bg-primary-dark px-4 py-2 text-xs tracking-[0.2em] text-[#0a1710] shadow-[0_10px_28px_rgba(0,0,0,0.38)] sm:text-sm"
+            className="reveal is-visible mb-5 rounded-full border border-border bg-background px-4 py-2 text-xs tracking-[0.2em] text-text-primary shadow-[0_10px_28px_rgba(0,0,0,0.38)] sm:text-sm"
           >
             MSME Certified | GST Registered | Bengaluru
           </p>
@@ -189,7 +207,7 @@ export default function HomePage() {
                 'Recycle for a Sustainable Tomorrow!',
               ]}
               className="text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.55)]"
-              accentClassName="text-[#58ea98]"
+              accentClassName="text-primary"
             />
           </div>
 
@@ -207,13 +225,13 @@ export default function HomePage() {
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="glow-green rounded-full bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f] shadow-[0_8px_26px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 hover:brightness-110"
+              className="glow-green rounded-full bg-primary px-6 py-3 font-semibold text-white shadow-[0_8px_26px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 hover:brightness-110"
             >
               Schedule Pickup
             </a>
             <a
               href="#about-intro"
-              className="rounded-full border border-[#9fbeaa] bg-primary-dark px-6 py-3 font-semibold text-[#0a1710] shadow-[0_8px_26px_rgba(0,0,0,0.35)] transition hover:bg-surface-2"
+              className="rounded-full border border-border bg-background px-6 py-3 font-semibold text-text-primary shadow-[0_8px_26px_rgba(0,0,0,0.35)] transition hover:bg-surface-soft"
             >
               Learn More <span aria-hidden="true">↓</span>
             </a>
@@ -224,7 +242,7 @@ export default function HomePage() {
           </a>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 border-y border-accent-green/35 bg-[#0f2218]/95 py-3 text-white">
+        <div className="absolute bottom-0 left-0 right-0 border-y border-primary/35 bg-text-primary/95 py-3 text-white">
           <div className="marquee">
             <div className="marquee-track text-xs uppercase tracking-[0.2em] sm:text-sm">
               <span>India: 5th Largest E-Waste Producer</span>
@@ -240,137 +258,205 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="about-intro" className="border-t border-[#c6dac9] bg-[#e7f2e8] px-4 py-24 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center">
+      <section id="about-intro" className="relative overflow-hidden border-t border-border bg-surface-soft px-4 py-24 sm:px-6 lg:px-8">
+        <div className="pointer-events-none absolute inset-0 opacity-25">
+          <div className="h-full w-full bg-[linear-gradient(to_right,rgba(34,165,89,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(34,165,89,0.12)_1px,transparent_1px)] bg-[size:34px_34px]" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div data-animate="left" className="reveal">
-            <p className="text-sm tracking-[0.18em] text-accent-green">WHO WE ARE</p>
-            <h2 className="mt-4 font-heading text-3xl leading-tight text-text-primary sm:text-4xl">
-              BHARATH RECYCLERS — Recycle Today, Protect Tomorrow
+            <p className="text-sm tracking-[0.2em] text-primary-hover">ABOUT BHARATH RECYCLERS</p>
+            <h2 className="mt-4 font-heading text-3xl leading-tight text-text-primary sm:text-5xl">
+              Responsible E-Waste Operations Built for Real-World Scale
             </h2>
-            <h3 className="mt-4 text-xl text-accent-bright">Responsible E-Waste Management for a Greener Future</h3>
             <p className="mt-6 leading-relaxed text-text-secondary">
-              At Bharath Recyclers ({BUSINESS.TRADE_NAME}), we are dedicated to addressing the growing challenge of
-              electronic waste with safe, efficient and environmentally responsible solutions. As a GST-registered,
-              MSME-certified enterprise based in Bengaluru, we believe every discarded electronic device can be
-              repurposed or recycled.
+              We manage collection, secure handling, and downstream recycling through a structured workflow tailored for
+              homes, corporates, institutions, and government offices.
             </p>
             <p className="mt-4 leading-relaxed text-text-secondary">
-              According to ASSOCHAM, India&apos;s e-waste CAGR is 30%. With changing consumer behavior and rapid economic
-              growth, India generates over 2 million tonnes of e-waste annually, and we are committed to being part of
-              the solution.
+              With transparent processing and compliance-first execution, we convert discarded electronics into
+              recoverable value while reducing harmful landfill impact.
             </p>
-            <Link to="/about" className="mt-7 inline-flex items-center gap-2 text-accent-green hover:text-accent-bright">
-              Read More <ArrowRight className="h-4 w-4" />
+
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-border bg-surface p-3 text-center">
+                <p className="text-xs uppercase tracking-[0.18em] text-text-secondary">MSME</p>
+                <p className="mt-2 font-semibold text-primary-hover">Certified</p>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-3 text-center">
+                <p className="text-xs uppercase tracking-[0.18em] text-text-secondary">GST</p>
+                <p className="mt-2 font-semibold text-primary-hover">Registered</p>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-3 text-center">
+                <p className="text-xs uppercase tracking-[0.18em] text-text-secondary">Bengaluru</p>
+                <p className="mt-2 font-semibold text-primary-hover">Pickup Network</p>
+              </div>
+            </div>
+
+            <Link
+              to="/about"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-primary/70 bg-primary px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5"
+            >
+              Explore About Us <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div data-animate="right" className="reveal">
-            <PlaceholderArt
-              label="Certified E-Waste Segregation & Material Recovery"
-              image={aboutIntroImage}
-              alt="E-waste segregation and recycling operations"
-              className="min-h-[360px]"
-              priority
-            />
+          <div data-animate="right" className="reveal relative">
+            <div className="overflow-hidden rounded-[2rem] border border-border bg-surface-soft shadow-[0_0_0_1px_rgba(34,165,89,0.22),0_18px_34px_rgba(11,31,20,0.12)]">
+              <img
+                src={aboutIntroImage}
+                alt="Certified e-waste segregation and resource recovery"
+                loading="eager"
+                className="h-full w-full bg-surface-soft p-6 object-contain sm:p-10"
+              />
+            </div>
+            <div className="absolute -left-4 top-6 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary-hover shadow-[0_8px_20px_rgba(11,31,20,0.16)]">
+              100% Compliance Route
+            </div>
+            <div className="absolute -bottom-4 right-5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary-hover shadow-[0_8px_20px_rgba(11,31,20,0.16)]">
+              Zero-Landfill Intent
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[#c6dac9] bg-[#f4f9f4] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-t border-border bg-surface-soft px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div data-animate="down" className="reveal text-center">
-            <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">We Handle All Categories</h2>
+            <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Service Categories We Handle</h2>
+            <p className="mx-auto mt-4 max-w-3xl text-text-secondary">
+              Multi-stream handling designed for safe logistics, compliant processing, and measurable recovery outcomes.
+            </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {HANDLE_CATEGORIES.map((item, index) => (
               <article
                 key={item.title}
-                data-animate="down"
-                data-delay={index * 120}
-                className="reveal rounded-2xl border border-[#9fbeaa] bg-[#edf5ee] p-6 shadow-[0_0_0_1px_rgba(35,177,96,0.14),0_12px_28px_rgba(11,31,20,0.08)] transition hover:-translate-y-1 hover:border-accent-green hover:shadow-[0_0_0_2px_rgba(35,177,96,0.32),0_0_30px_rgba(74,222,128,0.18)]"
+                data-animate="up"
+                data-delay={index * 110}
+                className="reveal group rounded-2xl border border-border bg-surface p-6 shadow-[0_0_0_1px_rgba(34,165,89,0.14),0_12px_28px_rgba(11,31,20,0.08)] transition hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_0_2px_rgba(34,165,89,0.32),0_0_30px_rgba(34,165,89,0.18)]"
               >
-                <div className="border-l-4 border-accent-green pl-4">
-                  <img src={item.icon} alt={item.iconAlt} className="h-12 w-12 object-contain" loading="lazy" />
-                  <h3 className="mt-3 font-heading text-2xl text-text-primary">{item.title}</h3>
-                  <p className="mt-2 text-text-secondary">{item.subtitle}</p>
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-surface-soft">
+                  <img src={item.icon} alt={item.iconAlt} className="h-10 w-10 object-contain" loading="lazy" />
                 </div>
+                <h3 className="mt-5 font-heading text-2xl text-text-primary">{item.title}</h3>
+                <p className="mt-2 text-sm text-text-secondary">{item.subtitle}</p>
+                <div className="mt-5 h-1 w-14 rounded bg-primary transition-all duration-500 group-hover:w-full" />
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[#c6dac9] bg-[#e3eee4] px-4 py-20 sm:px-6 lg:px-8">
-        <div data-animate="up" className="reveal mx-auto max-w-7xl">
+      <section className="border-t border-border bg-surface-soft py-0">
+        <div data-animate="up" className="reveal">
           <RotatingBanner />
         </div>
       </section>
 
-      <section className="border-t border-[#c6dac9] bg-[#f4f9f4] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-t border-border bg-surface-soft px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
-          <div data-animate="left" className="reveal">
-            <h2 className="font-heading text-3xl leading-tight text-accent-bright sm:text-4xl">
-              Broken Devices? Don&apos;t Dump &apos;Em – Recycle for a Greener Future!
-            </h2>
-            <p className="mt-5 leading-relaxed text-text-secondary">
-              E-waste in landfills releases toxic substances into soil and water. Responsible recycling protects public
-              health, conserves resources and prevents long-term environmental damage.
+          <div data-animate="left" className="reveal relative overflow-hidden rounded-[2rem] border border-border shadow-[0_0_0_1px_rgba(34,165,89,0.18),0_18px_34px_rgba(11,31,20,0.12)]">
+            <img
+              src={awarenessImage}
+              alt="Awareness visual for responsible electronics disposal"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-text-primary/72 via-text-primary/28 to-transparent" />
+            <p className="absolute bottom-5 left-5 rounded-full border border-primary/55 bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary-hover">
+              30% CAGR E-Waste Growth
             </p>
-            <a
-              href={BUSINESS.WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-7 inline-flex rounded-full border border-accent-green/70 bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f] shadow-[0_0_0_1px_rgba(35,177,96,0.3),0_12px_24px_rgba(11,31,20,0.2)] transition hover:-translate-y-0.5 hover:shadow-[0_0_0_2px_rgba(35,177,96,0.42),0_0_26px_rgba(35,177,96,0.25)]"
-            >
-              WhatsApp Us
-            </a>
           </div>
 
           <div data-animate="right" className="reveal">
-            <PlaceholderArt
-              label="Responsible Recycling Cycle"
-              image={awarenessImage}
-              alt="Robot and recycling concept illustration"
-              className="min-h-[320px]"
-            />
+            <h2 className="font-heading text-3xl leading-tight text-text-primary sm:text-4xl">
+              Recycle Today, Protect Tomorrow
+            </h2>
+            <p className="mt-5 leading-relaxed text-text-secondary">
+              Unmanaged electronics leak hazardous substances into soil and water systems. Our model prioritizes
+              collection quality, security controls, and responsible material recovery.
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {VALUE_PILLARS.map((pillar, index) => {
+                const Icon = pillar.icon
+                const spanClass = index === 2 ? 'sm:col-span-2' : ''
+
+                return (
+                  <article
+                    key={pillar.title}
+                    className={`rounded-2xl border border-border bg-surface p-4 shadow-[0_0_0_1px_rgba(34,165,89,0.12),0_10px_20px_rgba(11,31,20,0.08)] ${spanClass}`}
+                  >
+                    <Icon className="h-6 w-6 text-primary" />
+                    <h3 className="mt-3 font-heading text-lg text-text-primary">{pillar.title}</h3>
+                    <p className="mt-1 text-sm text-text-secondary">{pillar.text}</p>
+                  </article>
+                )
+              })}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href={BUSINESS.WHATSAPP}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-primary/70 bg-primary px-6 py-3 font-semibold text-white shadow-[0_0_0_1px_rgba(34,165,89,0.3),0_12px_24px_rgba(11,31,20,0.2)] transition hover:-translate-y-0.5"
+              >
+                WhatsApp Us
+              </a>
+              <Link
+                to="/process"
+                className="rounded-full border border-border bg-surface px-6 py-3 font-semibold text-text-primary transition hover:border-primary"
+              >
+                View Process
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[#c6dac9] bg-[#e7f2e8] px-4 py-24 sm:px-6 lg:px-8">
+      <section className="border-t border-border bg-surface-soft px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div data-animate="down" className="reveal text-center">
-            <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Our Services</h2>
-            <p className="mt-3 text-text-secondary">Comprehensive e-waste and IT asset services tailored for all clients.</p>
+            <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Our Core Services</h2>
+            <p className="mx-auto mt-4 max-w-3xl text-text-secondary">
+              Service modules designed for households, enterprises, and institutions with secure handling at every step.
+            </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {SERVICES.map((service, index) => (
               <article
                 key={service.title}
-                data-animate="up"
-                data-delay={index * 120}
-                className="reveal rounded-2xl border border-[#9fbeaa] bg-[#f7fbf7] p-6 shadow-[0_0_0_1px_rgba(35,177,96,0.12),0_12px_26px_rgba(11,31,20,0.08)] transition hover:-translate-y-2 hover:border-accent-green hover:shadow-[0_0_0_2px_rgba(35,177,96,0.3),0_0_28px_rgba(35,177,96,0.17)]"
+                data-animate={index % 2 === 0 ? 'left' : 'right'}
+                data-delay={index * 110}
+                className="reveal group rounded-3xl border border-border bg-surface p-6 shadow-[0_0_0_1px_rgba(34,165,89,0.12),0_12px_26px_rgba(11,31,20,0.08)] transition hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_0_2px_rgba(34,165,89,0.3),0_0_28px_rgba(34,165,89,0.17)]"
               >
-                <img
-                  src={service.image}
-                  alt={service.imageAlt}
-                  loading="lazy"
-                  className="h-40 w-full rounded-xl border border-[#9fbeaa] object-cover"
-                />
-                <div className="mt-5 flex items-center gap-3">
-                  <service.icon className="h-8 w-8 text-accent-green" />
-                  <h3 className="font-heading text-xl text-text-primary">{service.title}</h3>
+                <div className="overflow-hidden rounded-2xl border border-border">
+                  <img
+                    src={service.image}
+                    alt={service.imageAlt}
+                    loading="lazy"
+                    className="h-56 w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-text-secondary">{service.description}</p>
+                <div className="mt-5 flex items-start gap-3">
+                  <div className="rounded-full border border-primary/50 bg-primary/12 p-2">
+                    <service.icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-2xl text-text-primary">{service.title}</h3>
+                    <p className="mt-2 leading-relaxed text-text-secondary">{service.description}</p>
+                  </div>
+                </div>
                 <a
                   href={BUSINESS.WHATSAPP}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-1 text-sm text-accent-green hover:text-accent-bright"
+                  className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary-hover hover:text-primary"
                 >
-                  WhatsApp Us <ArrowRight className="h-4 w-4" />
+                  Get Service Quote <ArrowRight className="h-4 w-4" />
                 </a>
               </article>
             ))}
@@ -378,10 +464,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#c6dac9] bg-[#f4f9f4] px-4 py-24 sm:px-6 lg:px-8">
+      <section className="border-t border-border">
+        <img
+          src={materialAcceptImage}
+          alt="Accepted e-waste materials"
+          loading="lazy"
+          className="h-[220px] w-full object-cover sm:h-[300px] lg:h-[360px]"
+        />
+      </section>
+
+      <section className="border-t border-border bg-surface-soft px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div data-animate="down" className="reveal text-center">
-            <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">What Can You Recycle With Us?</h2>
+            <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Accepted Device Categories</h2>
+            <p className="mx-auto mt-3 max-w-3xl text-text-secondary">
+              We support individual users and organizations with broad-category acceptance and responsible processing.
+            </p>
           </div>
 
           <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
@@ -389,10 +487,10 @@ export default function HomePage() {
               <div
                 key={device}
                 data-animate="up"
-                data-delay={(index + 1) * 100}
-                className="reveal rounded-2xl border border-[#9fbeaa] bg-[#edf5ee] p-4 text-center shadow-[0_0_0_1px_rgba(35,177,96,0.12),0_10px_22px_rgba(11,31,20,0.07)] transition hover:border-accent-green hover:bg-accent-green/10 hover:shadow-[0_0_0_2px_rgba(35,177,96,0.32),0_0_24px_rgba(35,177,96,0.16)]"
+                data-delay={(index + 1) * 90}
+                className="reveal rounded-2xl border border-border bg-surface-soft p-4 text-center shadow-[0_0_0_1px_rgba(34,165,89,0.12),0_10px_22px_rgba(11,31,20,0.07)] transition hover:-translate-y-1 hover:border-primary hover:bg-primary/10 hover:shadow-[0_0_0_2px_rgba(34,165,89,0.32),0_0_24px_rgba(34,165,89,0.16)]"
               >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#9fbeaa] bg-[#f7fbf7] text-2xl">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-border bg-surface text-2xl">
                   {deviceIcons[device] || '♻️'}
                 </div>
                 <p className="mt-3 font-heading text-sm text-text-primary">{device}</p>
@@ -402,117 +500,166 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#c6dac9] bg-[#e7f2e8] px-4 py-24 sm:px-6 lg:px-8">
+      <section className="border-t border-border bg-surface-soft px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
-          <div
+          <article
             data-animate="left"
-            className="reveal rounded-3xl border border-[#9fbeaa] bg-[#f7fbf7] p-7 shadow-[0_0_0_1px_rgba(35,177,96,0.14),0_14px_28px_rgba(11,31,20,0.08)]"
+            className="reveal overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_0_0_1px_rgba(34,165,89,0.14),0_14px_28px_rgba(11,31,20,0.08)]"
           >
             <img
               src={cableRecyclingImage}
               alt="Cable bundles prepared for compliant recycling"
               loading="lazy"
-              className="h-52 w-full rounded-2xl border border-[#9fbeaa] object-cover"
+              className="h-56 w-full border-b border-border object-cover"
             />
-            <h3 className="mt-6 font-heading text-2xl text-text-primary">Cables Recycling</h3>
-            <ul className="mt-5 space-y-3 text-sm text-text-secondary">
-              {cableTypes.map(([label, description]) => (
-                <li key={label}>
-                  <span className="font-semibold text-accent-bright">{label}: </span>
-                  {description}
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="p-7">
+              <h3 className="font-heading text-2xl text-text-primary">Cables Recycling</h3>
+              <ul className="mt-5 space-y-3 text-sm text-text-secondary">
+                {cableTypes.map(([label, description]) => (
+                  <li key={label}>
+                    <span className="font-semibold text-primary-hover">{label}: </span>
+                    {description}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={BUSINESS.WHATSAPP}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-hover hover:text-primary"
+              >
+                Plan Cable Pickup <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
 
-          <div
+          <article
             data-animate="right"
-            className="reveal rounded-3xl border border-[#9fbeaa] bg-[#f7fbf7] p-7 shadow-[0_0_0_1px_rgba(35,177,96,0.14),0_14px_28px_rgba(11,31,20,0.08)]"
+            className="reveal overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_0_0_1px_rgba(34,165,89,0.14),0_14px_28px_rgba(11,31,20,0.08)]"
           >
             <img
               src={pickupServiceImage}
               alt="Door-to-door e-waste pickup service truck and collection workflow"
               loading="lazy"
-              className="h-52 w-full rounded-2xl border border-[#9fbeaa] object-cover"
+              className="h-56 w-full border-b border-border object-cover"
             />
-            <h3 className="mt-6 font-heading text-2xl text-text-primary">Door-to-Door Pickup</h3>
-            <ul className="mt-5 space-y-3 text-sm text-text-secondary">
-              {pickupTypes.map(([label, description]) => (
-                <li key={label}>
-                  <span className="font-semibold text-accent-bright">{label}: </span>
-                  {description}
-                </li>
-              ))}
-            </ul>
+            <div className="p-7">
+              <h3 className="font-heading text-2xl text-text-primary">Door-to-Door Pickup</h3>
+              <ul className="mt-5 space-y-3 text-sm text-text-secondary">
+                {pickupTypes.map(([label, description]) => (
+                  <li key={label}>
+                    <span className="font-semibold text-primary-hover">{label}: </span>
+                    {description}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={BUSINESS.WHATSAPP}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-hover hover:text-primary"
+              >
+                Schedule Doorstep Pickup <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden border-y border-border bg-surface-soft py-20">
+        <img
+          src={goGreenImage}
+          alt="Go green sustainability campaign background"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-text-primary/30 via-text-primary/48 to-text-primary/60" />
+        <div className="absolute inset-y-0 right-0 w-[68%] bg-gradient-to-l from-text-primary/82 via-text-primary/58 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_52%,rgba(11,31,23,0.42),transparent_46%)]" />
+
+        <div data-animate="up" className="reveal relative flex w-full justify-center lg:justify-end">
+          <div className="w-full px-4 sm:px-8 lg:w-[min(760px,48vw)] lg:pr-6 xl:pr-10">
+            <div className="w-full text-center [text-shadow:0_4px_16px_rgba(0,0,0,0.55)] lg:mt-2">
+              <Building2 className="mx-auto h-10 w-10 text-accent-gold-soft drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]" />
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/95">
+              Enterprise Services
+            </p>
+            <h2 className="mt-3 font-heading text-3xl text-white sm:text-4xl lg:text-[2.7rem]">
+              Corporate & Government Programs
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-white/95 sm:text-lg">
+              We support volume pickups, IT asset clearance, and compliance documentation for enterprises, departments,
+              institutions, and healthcare facilities.
+            </p>
+
+            <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-[0.1em] text-white/95">
+              <span>Bulk Pickups</span>
+              <span>IT Asset Disposal</span>
+              <span>Audit Documentation</span>
+            </div>
+
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 rounded-full border border-primary/70 bg-primary px-6 py-3 font-semibold text-white shadow-[0_0_0_1px_rgba(34,165,89,0.3),0_12px_24px_rgba(11,31,20,0.2)] transition hover:-translate-y-0.5"
+                >
+                  Contact Corporate Team <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href={`tel:${BUSINESS.PHONE_1}`}
+                  className="inline-flex items-center rounded-full border border-white/75 bg-white/15 px-6 py-3 font-semibold text-white transition hover:bg-white/22"
+                >
+                  Call {BUSINESS.PHONE_1}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-[#c6dac9] bg-gradient-to-r from-[#eef6ef] to-[#dce9de] px-4 py-20 sm:px-6 lg:px-8">
-        <img
-          src={corporateImage}
-          alt="Corporate e-waste collection bins and office waste management"
-          className="absolute inset-0 h-full w-full object-cover opacity-38"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-[#0f2218]/44" />
-        <div data-animate="up" className="reveal relative mx-auto max-w-5xl text-center">
-          <Building2 className="mx-auto h-10 w-10 text-[#f4d887]" />
-          <h2 className="mt-4 font-heading text-3xl text-white sm:text-4xl">CORPORATE AND GOVERNMENT OFFICES</h2>
-          <p className="mt-5 leading-relaxed text-white/90">
-            From small businesses to large corporations, government offices and healthcare centers, IT equipment
-            disposition is complex and high-risk. Our one-stop IT asset disposition and recovery service ensures strict
-            data security and compliance with environmental regulations.
-          </p>
-          <Link
-            to="/contact"
-            className="mt-7 inline-flex items-center gap-2 rounded-full border border-accent-green/70 bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f] shadow-[0_0_0_1px_rgba(35,177,96,0.3),0_12px_24px_rgba(11,31,20,0.2)]"
-          >
-            Contact Us Today <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="border-t border-[#c6dac9] bg-[#f4f9f4] px-4 py-20 sm:px-6 lg:px-8">
-        <div data-animate="up" className="reveal mx-auto max-w-4xl text-center">
-          <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">How can we help you today?</h2>
-          <p className="mt-5 text-text-secondary">
-            India ranks among the world&apos;s largest e-waste generators with over 2 million tonnes yearly and growing at
-            roughly 30% CAGR. Responsible collection and processing are no longer optional, they are urgent.
-          </p>
-          <a
-            href={BUSINESS.WHATSAPP}
-            target="_blank"
-            rel="noreferrer"
-            className="glow-green mt-8 inline-flex rounded-full border border-accent-green/70 bg-accent-green px-8 py-3 text-base font-semibold text-[#0c1a0f] shadow-[0_0_0_1px_rgba(35,177,96,0.3),0_12px_24px_rgba(11,31,20,0.2)]"
-          >
-            WhatsApp Us
-          </a>
-        </div>
-      </section>
-
-      <section className="border-t border-accent-green/45 bg-[#d7e8da] px-4 py-20 sm:px-6 lg:px-8">
-        <div data-animate="up" className="reveal mx-auto max-w-6xl text-center">
-          <Truck className="mx-auto h-10 w-10 text-accent-green" />
-          <h2 className="mt-4 font-heading text-3xl leading-tight text-text-primary sm:text-4xl">
-            Don&apos;t Trash It, Recycle It! Turn Your Old Electronics into a Greener Future
-          </h2>
-          <p className="mt-4 text-text-secondary">Schedule your FREE doorstep pickup today.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+      <section className="border-t border-primary/45 bg-surface-soft px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div data-animate="left" className="reveal">
+            <h2 className="font-heading text-3xl leading-tight text-text-primary sm:text-4xl">
+              Ready to Clear E-Waste the Right Way?
+            </h2>
+            <p className="mt-4 text-text-secondary">
+              India continues to see high e-waste growth. Responsible collection and compliant processing are essential
+              for both environmental safety and data security.
+            </p>
             <a
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-[#9fbeaa] bg-primary-dark px-6 py-3 font-semibold text-accent-green shadow-[0_0_0_1px_rgba(35,177,96,0.24),0_10px_24px_rgba(11,31,20,0.16)]"
+              className="glow-green mt-8 inline-flex rounded-full border border-primary/70 bg-primary px-8 py-3 text-base font-semibold text-white shadow-[0_0_0_1px_rgba(34,165,89,0.3),0_12px_24px_rgba(11,31,20,0.2)]"
             >
-              Schedule Pickup
+              WhatsApp Us
             </a>
-            <a
-              href={`tel:${BUSINESS.PHONE_1}`}
-              className="rounded-full border border-accent-green/80 bg-[#edf5ee] px-6 py-3 font-semibold text-text-primary shadow-[0_0_0_1px_rgba(35,177,96,0.2),0_10px_24px_rgba(11,31,20,0.12)]"
-            >
-              Call Us Now
-            </a>
+          </div>
+
+          <div
+            data-animate="right"
+            className="reveal rounded-3xl border border-border bg-surface-soft p-7 text-center shadow-[0_0_0_1px_rgba(34,165,89,0.2),0_14px_28px_rgba(11,31,20,0.1)]"
+          >
+            <Truck className="mx-auto h-10 w-10 text-primary" />
+            <h3 className="mt-4 font-heading text-2xl text-text-primary">Schedule FREE Pickup</h3>
+            <p className="mt-2 text-sm text-text-secondary">Doorstep collection slots available across Bengaluru.</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <a
+                href={BUSINESS.WHATSAPP}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold text-primary"
+              >
+                Schedule Now
+              </a>
+              <a
+                href={`tel:${BUSINESS.PHONE_1}`}
+                className="rounded-full border border-primary/80 bg-surface px-5 py-2.5 text-sm font-semibold text-text-primary"
+              >
+                Call Us
+              </a>
+            </div>
           </div>
         </div>
       </section>

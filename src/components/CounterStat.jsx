@@ -56,9 +56,9 @@ export default function CounterStat({ target, suffix = '', label }) {
   return (
     <div
       ref={ref}
-      className="rounded-2xl border border-border bg-surface px-6 py-8 text-center shadow-[0_0_20px_rgba(74,222,128,0.08)]"
+      className="rounded-2xl border border-border bg-surface px-6 py-8 text-center shadow-[0_0_20px_rgba(34,165,89,0.08)]"
     >
-      <div className="font-heading text-4xl text-accent-green">
+      <div className="font-heading text-4xl text-primary">
         {(prefersReducedMotion ? target : value).toLocaleString()}+
       </div>
       <p className="mt-2 text-sm uppercase tracking-[0.2em] text-accent-gold">{suffix}</p>

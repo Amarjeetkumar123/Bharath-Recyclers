@@ -25,12 +25,12 @@ export default function Navbar({ onOpenEnquiry }) {
 
   const navLinkClass = ({ isActive }) =>
     `relative text-sm font-medium uppercase tracking-[0.15em] transition ${
-      isActive ? 'text-accent-bright after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:bg-accent-green after:shadow-[0_0_12px_rgba(74,222,128,0.8)]' : 'text-[#13281c] hover:text-accent-bright'
+      isActive ? 'text-primary-hover after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:bg-primary after:shadow-[0_0_12px_rgba(34,165,89,0.8)]' : 'text-text-primary hover:text-primary-hover'
     }`
 
   return (
     <header className="fixed inset-x-0 top-0 z-[100]">
-      <div className="marquee hidden border-b border-accent-green/45 bg-[#0f2218] py-2 text-xs tracking-[0.12em] text-white lg:block">
+      <div className="marquee hidden border-b border-primary/45 bg-text-primary py-2 text-xs tracking-[0.12em] text-white lg:block">
         <div className="marquee-track">
           <span>{INFO_TEXT}</span>
           <span>{INFO_TEXT}</span>
@@ -42,17 +42,17 @@ export default function Navbar({ onOpenEnquiry }) {
       <div
         className={`border-b transition ${
           scrolled
-            ? 'border-accent-green/65 bg-primary-dark/98 shadow-[0_8px_22px_rgba(0,0,0,0.14)] backdrop-blur-[20px]'
-            : 'border-border/90 bg-primary-dark/95'
+            ? 'border-primary/65 bg-background/98 shadow-[0_8px_22px_rgba(0,0,0,0.14)] backdrop-blur-[20px]'
+            : 'border-border/90 bg-background/95'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
           <Link to="/" className="group" onClick={() => setIsMenuOpen(false)}>
             <div className="flex items-start gap-2">
-              <Recycle className="mt-0.5 h-6 w-6 text-accent-green" />
+              <Recycle className="mt-0.5 h-6 w-6 text-primary" />
               <div>
-                <p className="font-heading text-sm text-accent-green sm:text-base">BHARATH RECYCLERS</p>
-                <p className="text-[10px] uppercase tracking-[0.16em] text-[#173827] sm:text-[11px]">
+                <p className="font-heading text-sm text-primary sm:text-base">BHARATH RECYCLERS</p>
+                <p className="text-[10px] uppercase tracking-[0.16em] text-text-secondary sm:text-[11px]">
                   {BUSINESS.TRADE_NAME}
                 </p>
               </div>
@@ -71,7 +71,7 @@ export default function Navbar({ onOpenEnquiry }) {
             <button
               type="button"
               onClick={onOpenEnquiry}
-              className="rounded-full border border-[#9fbeaa] bg-surface px-4 py-2 text-sm text-[#0a1710] transition hover:border-accent-green"
+              className="inline-flex items-center justify-center rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-text-primary transition-colors hover:border-primary hover:bg-primary/5"
             >
               Enquiry
             </button>
@@ -79,9 +79,9 @@ export default function Navbar({ onOpenEnquiry }) {
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="group relative inline-flex items-center rounded-full bg-accent-green px-5 py-2.5 text-sm font-semibold text-[#0c1a0f] glow-green"
+              className="btn-primary group relative px-5 py-2.5 text-sm glow-green"
             >
-              <span className="absolute inset-0 rounded-full border border-accent-green/60 opacity-0 transition group-hover:opacity-100 group-hover:animate-ping" />
+              <span className="absolute inset-0 rounded-xl border border-primary/60 opacity-0 transition group-hover:opacity-100 group-hover:animate-ping" />
               <span className="relative">Get Quote</span>
             </a>
           </div>
@@ -89,7 +89,7 @@ export default function Navbar({ onOpenEnquiry }) {
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            className="rounded-lg border border-[#9fbeaa] bg-surface p-2 text-[#0a1710] transition hover:border-accent-green lg:hidden"
+            className="rounded-lg border border-border bg-surface p-2 text-text-primary transition hover:border-primary lg:hidden"
             aria-label="Toggle menu"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -98,7 +98,7 @@ export default function Navbar({ onOpenEnquiry }) {
       </div>
 
       <div
-        className={`fixed inset-x-0 top-0 z-[90] h-screen bg-primary-dark/98 px-8 pt-28 transition duration-500 lg:hidden ${
+        className={`fixed inset-x-0 top-0 z-[90] h-screen bg-background/98 px-8 pt-28 transition duration-500 lg:hidden ${
           isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
         }`}
       >
@@ -109,7 +109,7 @@ export default function Navbar({ onOpenEnquiry }) {
               to={link.path}
               className={({ isActive }) =>
                 `font-heading text-2xl tracking-[0.15em] transition ${
-                  isActive ? 'text-accent-green' : 'text-text-primary hover:text-accent-bright'
+                  isActive ? 'text-primary' : 'text-text-primary hover:text-primary-hover'
                 }`
               }
               onClick={() => setIsMenuOpen(false)}
@@ -122,7 +122,7 @@ export default function Navbar({ onOpenEnquiry }) {
           <button
             type="button"
             onClick={onOpenEnquiry}
-            className="mt-2 rounded-full border border-border px-6 py-3 text-text-primary"
+            className="mt-2 inline-flex items-center justify-center rounded-xl border border-border px-6 py-3 font-semibold text-text-primary transition-colors hover:border-primary hover:bg-primary/5"
           >
             Enquiry
           </button>
@@ -130,7 +130,7 @@ export default function Navbar({ onOpenEnquiry }) {
             href={BUSINESS.WHATSAPP}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f]"
+            className="btn-primary px-6 py-3"
           >
             Get Quote
           </a>

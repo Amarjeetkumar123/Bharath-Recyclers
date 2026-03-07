@@ -2,22 +2,30 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-primary-dark: #eef6ef;
+  --color-background: #f3f8f4;
   --color-surface: #ffffff;
-  --color-surface-2: #e8f2e9;
-  --color-accent-green: #23b160;
-  --color-accent-gold: #d4af37;
-  --color-accent-bright: #145f35;
-  --color-text-primary: #0b1f14;
-  --color-text-secondary: #1f3b2b;
-  --color-border: #b8cfbb;
+  --color-surface-soft: #eef6ef;
+  --color-primary: #22a559;
+  --color-primary-hover: #1b8a49;
+  --color-accent-gold: #c9a227;
+  --color-accent-gold-soft: #f3e7c0;
+  --color-text-primary: #0f1f17;
+  --color-text-secondary: #2e4a3a;
+  --color-border: #dbe7df;
+
+  /* Compatibility aliases for existing classes in the project. */
+  --color-primary-dark: #f3f8f4;
+  --color-surface-2: #eef6ef;
+  --color-accent-green: #22a559;
+  --color-accent-bright: #1b8a49;
+
   --font-heading: 'Syne', sans-serif;
   --font-body: 'DM Sans', sans-serif;
 }
 
 :root {
   color: var(--color-text-primary);
-  background: var(--color-primary-dark);
+  background: var(--color-background);
 }
 
 * {
@@ -35,7 +43,7 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--color-accent-green), #2cb85f);
+  background: linear-gradient(var(--color-primary), var(--color-primary-hover));
   border-radius: 999px;
 }
 
@@ -49,9 +57,53 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-weight: 500;
-  background: radial-gradient(circle at 15% 10%, rgba(74, 222, 128, 0.1), transparent 35%),
-    radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.1), transparent 35%),
-    var(--color-primary-dark);
+  line-height: 1.65;
+  background: radial-gradient(circle at 15% 10%, rgba(34, 165, 89, 0.09), transparent 35%),
+    radial-gradient(circle at 88% 12%, rgba(201, 162, 39, 0.11), transparent 35%),
+    var(--color-background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+p,
+li {
+  line-height: 1.7;
+}
+
+@layer base {
+  a {
+    color: inherit;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl border border-primary bg-primary px-5 py-2.5 font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_12px_24px_rgba(34,165,89,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .ui-card {
+    @apply rounded-2xl border border-border bg-surface p-6 shadow-[0_12px_34px_rgba(15,31,23,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(15,31,23,0.12)];
+  }
+
+  .ui-section {
+    @apply rounded-2xl border border-border/70 bg-surface-soft p-6 sm:p-8;
+  }
+
+  .ui-badge {
+    @apply inline-flex items-center rounded-full border border-accent-gold/40 bg-accent-gold-soft px-3 py-1 text-xs font-semibold tracking-[0.08em] text-[#6f5710];
+  }
+
+  .ui-input {
+    @apply w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-text-primary outline-none transition-colors duration-200 placeholder:text-text-secondary/70 focus:border-primary focus:ring-4 focus:ring-primary/15;
+  }
 }
 
 body::before {
@@ -62,10 +114,6 @@ body::before {
   z-index: 0;
   opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
-}
-
-a {
-  color: inherit;
 }
 
 .reveal {
@@ -114,7 +162,7 @@ a {
 }
 
 .glow-green {
-  box-shadow: 0 0 30px rgba(74, 222, 128, 0.3);
+  box-shadow: 0 0 30px rgba(34, 165, 89, 0.32);
 }
 
 .marquee {
@@ -160,7 +208,7 @@ a {
   position: absolute;
   inset: -8px;
   border-radius: 999px;
-  border: 1px solid rgba(74, 222, 128, 0.45);
+  border: 1px solid rgba(34, 165, 89, 0.45);
   animation: ring-pulse 2s infinite;
 }
 

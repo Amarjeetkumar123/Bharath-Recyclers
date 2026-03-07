@@ -9,7 +9,7 @@ export default function FloatingButtons() {
           href={BUSINESS.WHATSAPP}
           target="_blank"
           rel="noreferrer"
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition hover:scale-105"
+          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition hover:scale-105"
           aria-label="Chat with us on WhatsApp"
         >
           <span className="pulse-ring" />
@@ -24,7 +24,7 @@ export default function FloatingButtons() {
       <div className="fixed bottom-5 right-5 z-[110]">
         <a
           href={`tel:${BUSINESS.PHONE_1}`}
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-accent-green text-[#0c1a0f] shadow-lg transition hover:scale-105"
+          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition hover:scale-105"
           aria-label="Call us now"
         >
           <span className="pulse-ring" />

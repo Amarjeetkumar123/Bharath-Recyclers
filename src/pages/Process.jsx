@@ -19,7 +19,7 @@ import { BUSINESS } from '../utils/constants.js'
 const TIMELINE_PHASES = [
   {
     title: 'Initially',
-    background: 'bg-[#f6fbf6]',
+    background: 'bg-surface-soft',
     steps: [
       {
         number: '01',
@@ -57,7 +57,7 @@ const TIMELINE_PHASES = [
   },
   {
     title: 'Middle',
-    background: 'bg-white',
+    background: 'bg-surface',
     steps: [
       {
         number: '05',
@@ -190,8 +190,8 @@ export default function ProcessPage() {
   }, [prefersReducedMotion])
 
     return (
-    <div className="page-shell bg-[#f8fcf8] text-[#14291d]">
-      <section className="relative min-h-[40vh] overflow-hidden border-b border-[#d5e7d6] bg-[#f8fdf8] px-4 pb-16 pt-44 sm:px-6 lg:px-8">
+    <div className="page-shell bg-background text-text-primary">
+      <section className="relative min-h-[40vh] overflow-hidden border-b border-border bg-surface-soft px-4 pb-16 pt-44 sm:px-6 lg:px-8">
         <img
           src={processHeroImage}
           alt="E-waste recycling process"
@@ -205,7 +205,7 @@ export default function ProcessPage() {
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           <p data-animate="down" className="reveal text-sm text-white/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]">
-            <Link to="/" className="hover:text-accent-green">
+            <Link to="/" className="hover:text-primary">
               Home
             </Link>{' '}
             <span className="mx-2">&gt;</span>
@@ -230,10 +230,10 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-[60px] sm:px-6 lg:px-8">
+      <section className="bg-surface px-4 py-[60px] sm:px-6 lg:px-8">
         <div data-animate="up" className="reveal mx-auto max-w-[800px] text-center">
-          <h2 className="font-heading text-3xl text-[#0b1f14] sm:text-4xl">Our Process</h2>
-          <p className="mt-5 leading-relaxed text-[#1f3b2b]">
+          <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Our Process</h2>
+          <p className="mt-5 leading-relaxed text-text-secondary">
             E-waste recycling is essential for reducing environmental impact and recovering valuable materials. The
             process involves collecting discarded electronics, sorting and dismantling components, safely handling
             hazardous materials, and refining recovered resources for reuse in new products.
@@ -241,16 +241,16 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="bg-[#f6fbf6] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="bg-surface-soft px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <div data-animate="left" className="reveal">
-            <h2 className="font-heading text-3xl text-accent-green sm:text-4xl">Collection &amp; Processing</h2>
-            <p className="mt-5 text-base leading-relaxed text-[#1f3b2b]">
+            <h2 className="font-heading text-3xl text-primary sm:text-4xl">Collection &amp; Processing</h2>
+            <p className="mt-5 text-base leading-relaxed text-text-secondary">
               The first step in the e-waste recycling process is collecting discarded electronic devices from households,
               businesses, and drop-off centers. Each batch is logged, categorized, and routed to secure processing
               facilities.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#1f3b2b]">
+            <p className="mt-4 text-base leading-relaxed text-text-secondary">
               Once received, equipment is inspected for reuse potential, dismantling requirements, and safe handling
               protocols so every material follows the right path from day one.
             </p>
@@ -261,7 +261,7 @@ export default function ProcessPage() {
               src={collectionProcessingImage}
               alt="Collection and processing facility"
               loading="lazy"
-              className="w-full rounded-xl border border-[#d6e7d7] object-cover shadow-[0_0_30px_rgba(74,222,128,0.15)]"
+              className="w-full rounded-xl border border-border object-cover shadow-[0_0_30px_rgba(34,165,89,0.15)]"
             />
           </div>
         </div>
@@ -283,7 +283,7 @@ export default function ProcessPage() {
               className="relative mt-12"
             >
               <div
-                className={`absolute left-1/2 hidden h-full w-px -translate-x-1/2 bg-accent-green/45 transition-transform duration-900 md:block ${
+                className={`absolute left-1/2 hidden h-full w-px -translate-x-1/2 bg-primary/45 transition-transform duration-900 md:block ${
                   visiblePhases[phaseIndex] ? 'scale-y-100' : 'scale-y-0'
                 } origin-top`}
               />
@@ -301,14 +301,14 @@ export default function ProcessPage() {
                         isLeft ? 'md:mr-auto md:pr-10' : 'md:ml-auto md:pl-10'
                       }`}
                     >
-                      <div className="absolute left-1/2 top-8 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-accent-green bg-white text-base text-accent-green md:flex">
+                      <div className="absolute left-1/2 top-8 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-primary bg-surface text-base text-primary md:flex">
                         {step.icon}
                       </div>
 
-                      <article className="rounded-xl border border-[#d7e7d8] bg-white p-6 transition hover:-translate-y-1 hover:border-accent-green hover:shadow-[0_0_25px_rgba(74,222,128,0.16)]">
+                      <article className="rounded-xl border border-border bg-surface p-6 transition hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_25px_rgba(34,165,89,0.16)]">
                         <div className="mb-4 flex items-center justify-between gap-3">
-                          <h3 className="font-heading text-2xl text-[#0b1f14]">{step.title}</h3>
-                          <span className="inline-flex items-center gap-1 rounded-full border border-accent-green/40 bg-accent-green/10 px-3 py-1 text-sm font-semibold text-accent-green">
+                          <h3 className="font-heading text-2xl text-text-primary">{step.title}</h3>
+                          <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
                             {step.number}
                             {step.number === '08' && <span aria-hidden="true">💡</span>}
                           </span>
@@ -318,10 +318,10 @@ export default function ProcessPage() {
                           src={step.image}
                           alt={step.alt}
                           loading="lazy"
-                          className="h-52 w-full rounded-lg border border-[#d9e8da] object-cover"
+                          className="h-52 w-full rounded-lg border border-border object-cover"
                         />
 
-                        <p className="mt-4 leading-relaxed text-[#1f3b2b]">{step.text}</p>
+                        <p className="mt-4 leading-relaxed text-text-secondary">{step.text}</p>
                       </article>
                     </div>
                   )
@@ -332,24 +332,24 @@ export default function ProcessPage() {
         </section>
       ))}
 
-      <section className="bg-[#f6fbf6] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="bg-surface-soft px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <div data-animate="left" data-delay="700" className="reveal">
             <img
               src={recyclingReuseImage}
               alt="Recycling and reuse facility"
               loading="lazy"
-              className="w-full rounded-xl border border-[#d6e7d7] object-cover shadow-[0_0_30px_rgba(74,222,128,0.15)]"
+              className="w-full rounded-xl border border-border object-cover shadow-[0_0_30px_rgba(34,165,89,0.15)]"
             />
           </div>
 
           <div data-animate="right" className="reveal">
-            <h2 className="font-heading text-3xl text-accent-green sm:text-4xl">Recycling &amp; Reuse</h2>
-            <p className="mt-5 leading-relaxed text-[#1f3b2b]">
+            <h2 className="font-heading text-3xl text-primary sm:text-4xl">Recycling &amp; Reuse</h2>
+            <p className="mt-5 leading-relaxed text-text-secondary">
               After collection and processing, the next phase focuses on refining recovered materials and repurposing
               them for future use. Metals, plastics, and glass are separated and sent through controlled recovery flows.
             </p>
-            <p className="mt-4 leading-relaxed text-[#1f3b2b]">
+            <p className="mt-4 leading-relaxed text-text-secondary">
               Valuable outputs are then supplied back to manufacturers, reducing dependence on virgin raw materials and
               strengthening a circular, low-waste supply chain.
             </p>
@@ -357,10 +357,10 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <section className="bg-surface px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div data-animate="down" className="reveal text-center">
-            <h2 className="font-heading text-3xl text-[#0b1f14] sm:text-4xl">Why Our Process Matters</h2>
+            <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Why Our Process Matters</h2>
           </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -369,34 +369,34 @@ export default function ProcessPage() {
                 key={card.title}
                 data-animate="up"
                 data-delay={index * 150}
-                className="reveal rounded-xl border border-[#d7e7d8] bg-[#f9fdf9] px-6 py-8 transition hover:border-accent-green hover:shadow-[0_0_25px_rgba(74,222,128,0.15)]"
+                className="reveal rounded-xl border border-border bg-surface px-6 py-8 transition hover:border-primary hover:shadow-[0_0_25px_rgba(34,165,89,0.15)]"
               >
                 <card.icon
-                  className={`h-9 w-9 text-accent-green ${card.spin ? 'motion-safe:animate-spin [animation-duration:6s]' : ''}`}
+                  className={`h-9 w-9 text-primary ${card.spin ? 'motion-safe:animate-spin [animation-duration:6s]' : ''}`}
                 />
-                <h3 className="mt-5 font-heading text-2xl text-[#0b1f14]">{card.title}</h3>
-                <p className="mt-3 text-[#1f3b2b]">{card.text}</p>
+                <h3 className="mt-5 font-heading text-2xl text-text-primary">{card.title}</h3>
+                <p className="mt-3 text-text-secondary">{card.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f6fbf6] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="bg-surface-soft px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[800px]">
           <div data-animate="down" className="reveal mb-8 text-center">
-            <h2 className="font-heading text-3xl text-[#0b1f14] sm:text-4xl">Frequently Asked Questions</h2>
+            <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Frequently Asked Questions</h2>
           </div>
 
-          <div className="rounded-2xl border border-[#d8e8d9] bg-white">
+          <div className="rounded-2xl border border-border bg-surface">
             {FAQS.map((item, index) => {
               const isOpen = openFaq === index
 
               return (
                 <article
                   key={item.question}
-                  className={`border-b border-[#dbe9dc] px-4 last:border-b-0 sm:px-6 ${
-                    isOpen ? 'border-l-[3px] border-l-accent-green bg-[#f5fbf6]' : ''
+                  className={`border-b border-border px-4 last:border-b-0 sm:px-6 ${
+                    isOpen ? 'border-l-[3px] border-l-primary bg-surface-soft' : ''
                   }`}
                 >
                   <button
@@ -404,8 +404,8 @@ export default function ProcessPage() {
                     onClick={() => setOpenFaq(isOpen ? -1 : index)}
                     className="flex w-full items-center justify-between gap-4 py-5 text-left"
                   >
-                    <span className="text-base font-semibold text-[#0b1f14]">{item.question}</span>
-                    <span className="text-accent-green">{isOpen ? <Minus size={18} /> : <Plus size={18} />}</span>
+                    <span className="text-base font-semibold text-text-primary">{item.question}</span>
+                    <span className="text-primary">{isOpen ? <Minus size={18} /> : <Plus size={18} />}</span>
                   </button>
 
                   <div
@@ -413,7 +413,7 @@ export default function ProcessPage() {
                       isOpen ? 'max-h-[320px]' : 'max-h-0'
                     }`}
                   >
-                    <p className="pb-5 text-[15px] leading-relaxed text-[#1f3b2b]">{item.answer}</p>
+                    <p className="pb-5 text-[15px] leading-relaxed text-text-secondary">{item.answer}</p>
                   </div>
                 </article>
               )
@@ -422,17 +422,17 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#d6e8d7] bg-[linear-gradient(135deg,#f4fbf4,#ebf7ed)] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-t border-border bg-gradient-to-br from-background to-surface-soft px-4 py-20 sm:px-6 lg:px-8">
         <div data-animate="up" className="reveal mx-auto max-w-5xl text-center">
-          <h2 className="font-heading text-3xl text-[#0b1f14] sm:text-4xl">Ready to Recycle the Right Way?</h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-[#1f3b2b] sm:text-lg">
+          <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Ready to Recycle the Right Way?</h2>
+          <p className="mx-auto mt-4 max-w-3xl text-base text-text-secondary sm:text-lg">
             Schedule a free pickup today and join the movement for a cleaner, greener Bengaluru.
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <Link
               to="/contact"
-              className="glow-green motion-safe:animate-pulse rounded-full bg-accent-green px-7 py-3 font-semibold text-[#0c1a0f]"
+              className="glow-green motion-safe:animate-pulse rounded-full bg-primary px-7 py-3 font-semibold text-white"
             >
               Schedule Free Pickup
             </Link>
@@ -440,7 +440,7 @@ export default function ProcessPage() {
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-accent-green px-7 py-3 font-semibold text-accent-green"
+              className="rounded-full border border-primary px-7 py-3 font-semibold text-primary"
             >
               WhatsApp Us
             </a>

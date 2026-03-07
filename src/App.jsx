@@ -27,7 +27,7 @@ export default function App() {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false)
 
   return (
-    <div className="relative min-h-screen bg-primary-dark font-body text-text-secondary">
+    <div className="relative min-h-screen bg-background font-body text-text-secondary">
       <ScrollToTop />
       <Navbar onOpenEnquiry={() => setIsEnquiryOpen(true)} />
 

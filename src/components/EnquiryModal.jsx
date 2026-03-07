@@ -33,13 +33,13 @@ export default function EnquiryModal({ open, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-border bg-primary-dark p-2"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-border bg-background p-2"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-5 top-5 rounded-full border border-border p-2 text-text-primary transition hover:border-accent-green"
+          className="absolute right-5 top-5 rounded-full border border-border p-2 text-text-primary transition hover:border-primary"
           aria-label="Close enquiry modal"
         >
           <X className="h-4 w-4" />

@@ -20,7 +20,7 @@ export default function FAQAccordion({ items }) {
             >
               <span className="font-heading text-lg text-text-primary">{item.question}</span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-accent-green transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                className={`h-5 w-5 shrink-0 text-primary transition-transform ${isOpen ? 'rotate-180' : ''}`}
               />
             </button>
             <div

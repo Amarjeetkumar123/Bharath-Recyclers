@@ -41,7 +41,7 @@ export default function AboutPage() {
       <section className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
           <div>
-            <p data-animate="down" className="reveal text-sm tracking-[0.2em] text-accent-green">
+            <p data-animate="down" className="reveal text-sm tracking-[0.2em] text-primary">
               OUR STORY
             </p>
             <h2 data-animate="up" className="reveal mt-4 font-heading text-3xl text-text-primary sm:text-4xl">
@@ -62,7 +62,7 @@ export default function AboutPage() {
               src={aboutStoryImage}
               alt="E-waste sorting and material recovery"
               loading="lazy"
-              className="w-full rounded-3xl border border-border object-cover shadow-[0_0_30px_rgba(74,222,128,0.16)]"
+              className="w-full rounded-3xl border border-border object-cover shadow-[0_0_30px_rgba(34,165,89,0.16)]"
             />
           </div>
         </div>
@@ -70,9 +70,9 @@ export default function AboutPage() {
 
       <section className="bg-surface px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
-          <article data-animate="left" className="reveal rounded-3xl border border-border bg-surface-2 p-7">
-            <Flag className="h-10 w-10 text-accent-green" />
-            <h3 className="mt-5 border-l-4 border-accent-green pl-4 font-heading text-3xl text-text-primary">Mission</h3>
+          <article data-animate="left" className="reveal rounded-3xl border border-border bg-surface-soft p-7">
+            <Flag className="h-10 w-10 text-primary" />
+            <h3 className="mt-5 border-l-4 border-primary pl-4 font-heading text-3xl text-text-primary">Mission</h3>
             <p className="mt-4 leading-relaxed text-text-secondary">
               At Bharath Recyclers, we are committed to a sustainable future through responsible e-waste disposal. Our
               mission is to reduce environmental impact by ensuring discarded electronics are handled safely and
@@ -81,7 +81,7 @@ export default function AboutPage() {
             </p>
           </article>
 
-          <article data-animate="right" className="reveal rounded-3xl border border-border bg-surface-2 p-7">
+          <article data-animate="right" className="reveal rounded-3xl border border-border bg-surface-soft p-7">
             <Target className="h-10 w-10 text-accent-gold" />
             <h3 className="mt-5 border-l-4 border-accent-gold pl-4 font-heading text-3xl text-text-primary">Vision</h3>
             <p className="mt-4 leading-relaxed text-text-secondary">
@@ -111,7 +111,7 @@ export default function AboutPage() {
                   {icon}
                 </p>
                 <p className="mt-3 text-xs uppercase tracking-[0.14em] text-text-secondary">{label}</p>
-                <p className="mt-2 font-semibold text-accent-green">{value}</p>
+                <p className="mt-2 font-semibold text-primary">{value}</p>
               </article>
             ))}
           </div>
@@ -133,7 +133,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-r from-primary-dark via-surface to-primary-dark px-4 py-20 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-r from-background via-surface to-background px-4 py-20 sm:px-6 lg:px-8">
         <div data-animate="up" className="reveal mx-auto max-w-4xl text-center">
           <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Call to Action</h2>
           <p className="mt-5 leading-relaxed text-text-secondary">
@@ -141,14 +141,14 @@ export default function AboutPage() {
             year. How is India managing this growing challenge? We have the answer.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="rounded-full bg-accent-green px-6 py-3 font-semibold text-[#0c1a0f]">
+            <Link to="/contact" className="btn-primary">
               Get in Touch with Us
             </Link>
             <a
               href={BUSINESS.WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-accent-green px-6 py-3 text-accent-bright"
+              className="inline-flex items-center justify-center rounded-xl border border-primary px-6 py-3 font-semibold text-primary-hover transition-colors hover:bg-primary/10"
             >
               WhatsApp Now
             </a>

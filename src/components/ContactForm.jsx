@@ -56,8 +56,7 @@ export default function ContactForm({ compact = false, onSuccess }) {
     }, 2200)
   }
 
-  const inputClass =
-    'w-full rounded-xl border bg-primary-dark/70 px-4 py-3 text-sm text-text-primary outline-none transition focus:border-accent-green'
+  const inputClass = 'ui-input bg-background/70'
 
   return (
     <div className="space-y-4">
@@ -150,7 +149,7 @@ export default function ContactForm({ compact = false, onSuccess }) {
 
         <button
           type="submit"
-          className="btn-shimmer glow-green w-full rounded-xl bg-accent-green px-5 py-3 font-semibold text-[#0c1a0f] transition hover:-translate-y-0.5"
+          className="btn-primary btn-shimmer glow-green w-full"
         >
           Send Message
         </button>
@@ -161,7 +160,7 @@ export default function ContactForm({ compact = false, onSuccess }) {
             href={BUSINESS.WHATSAPP}
             target="_blank"
             rel="noreferrer"
-            className="text-accent-green hover:underline"
+            className="text-primary hover:underline"
           >
             {BUSINESS.PHONE_1}
           </a>
@@ -170,7 +169,7 @@ export default function ContactForm({ compact = false, onSuccess }) {
       </form>
 
       {showToast && (
-        <div className="flex items-center gap-2 rounded-xl border border-accent-green/50 bg-accent-green/10 px-4 py-3 text-sm text-accent-bright">
+        <div className="flex items-center gap-2 rounded-xl border border-primary/50 bg-primary/10 px-4 py-3 text-sm text-primary-hover">
           <CheckCircle2 className="h-4 w-4" />
           Message sent successfully. We will get back to you shortly.
         </div>
