@@ -9,6 +9,20 @@ export default function useScrollAnimation() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    const staggerGroups = Array.from(document.querySelectorAll('[data-stagger]'))
+    staggerGroups.forEach((group) => {
+      const step = Number(group.dataset.stagger || 90)
+      const targets = Array.from(group.querySelectorAll('[data-animate]')).filter(
+        (target) => target.closest('[data-stagger]') === group,
+      )
+      targets.forEach((target, index) => {
+        if (target.dataset.delay !== undefined) {
+          return
+        }
+        target.dataset.delay = String(index * step)
+      })
+    })
+
     elements.forEach((element) => {
       const delay = Number(element.dataset.delay || 0)
       element.style.setProperty('--reveal-delay', `${delay}ms`)

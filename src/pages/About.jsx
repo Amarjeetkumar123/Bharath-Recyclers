@@ -124,11 +124,19 @@ export default function AboutPage() {
             <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Impact at a Glance</h2>
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <CounterStat target={500} suffix="Devices" label="Devices Recycled" />
-            <CounterStat target={50} suffix="Clients" label="Clients Served" />
-            <CounterStat target={4} suffix="Categories" label="Service Categories" />
-            <CounterStat target={1} suffix="Mission" label="Zero E-Waste Landfill" />
+          <div data-stagger="100" className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div data-animate="up" className="reveal">
+              <CounterStat target={500} suffix="Devices" label="Devices Recycled" />
+            </div>
+            <div data-animate="up" className="reveal">
+              <CounterStat target={50} suffix="Clients" label="Clients Served" />
+            </div>
+            <div data-animate="up" className="reveal">
+              <CounterStat target={4} suffix="Categories" label="Service Categories" />
+            </div>
+            <div data-animate="up" className="reveal">
+              <CounterStat target={1} suffix="Mission" label="Zero E-Waste Landfill" />
+            </div>
           </div>
         </div>
       </section>

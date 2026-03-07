@@ -107,7 +107,8 @@ export default function ServicesPage() {
             return (
               <article
                 key={service.title}
-                data-animate="up"
+                data-animate={reverse ? 'right' : 'left'}
+                data-delay={index * 110}
                 className="reveal overflow-hidden rounded-3xl border border-border bg-surface"
               >
                 <div className={`grid gap-0 lg:grid-cols-2 ${reverse ? 'lg:[&>*:first-child]:order-last' : ''}`}>

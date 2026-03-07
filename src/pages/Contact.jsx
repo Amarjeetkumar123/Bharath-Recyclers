@@ -6,9 +6,9 @@ import useScrollAnimation from '../hooks/useScrollAnimation.js'
 import { BUSINESS } from '../utils/constants.js'
 
 const CONTACT_CARDS = [
-  { icon: PhoneCall, label: 'Primary', value: BUSINESS.PHONE_1 },
-  { icon: Mail, label: 'Email 1', value: BUSINESS.EMAIL_1 },
-  { icon: Mail, label: 'Email 2', value: BUSINESS.EMAIL_2 },
+  { icon: PhoneCall, label: 'Primary Phone', value: BUSINESS.PHONE_1 },
+  { icon: Mail, label: 'Support Email', value: BUSINESS.EMAIL_1 },
+  { icon: Mail, label: 'General Email', value: BUSINESS.EMAIL_2 },
   { icon: MapPin, label: 'Address', value: `${BUSINESS.LOCATION}, India` },
   { icon: Clock3, label: 'Hours', value: 'Monday–Saturday, 9:00 AM – 6:00 PM' },
 ]
@@ -27,12 +27,11 @@ export default function ContactPage() {
 
       <section className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-start">
-          <div className="space-y-4">
-            {CONTACT_CARDS.map((card, index) => (
+          <div data-stagger="95" className="space-y-4">
+            {CONTACT_CARDS.map((card) => (
               <article
                 key={card.label}
                 data-animate="left"
-                data-delay={index * 90}
                 className="reveal flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 transition hover:-translate-y-0.5"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
@@ -45,7 +44,7 @@ export default function ContactPage() {
               </article>
             ))}
 
-            <div data-animate="left" data-delay="580" className="reveal rounded-2xl border border-border bg-surface p-5">
+            <div data-animate="up" className="reveal rounded-2xl border border-border bg-surface p-5">
               <p className="text-sm leading-relaxed text-text-secondary">
                 <span className="text-primary-hover">GSTIN:</span> {BUSINESS.GSTIN}
                 <br />

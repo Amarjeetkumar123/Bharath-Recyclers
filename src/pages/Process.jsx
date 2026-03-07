@@ -110,7 +110,6 @@ const WHY_CARDS = [
     icon: Recycle,
     title: 'Circular Economy',
     text: 'Recovered materials re-enter manufacturing, reducing demand for raw resources and mining activities.',
-    spin: true,
   },
 ]
 
@@ -189,7 +188,7 @@ export default function ProcessPage() {
     return () => observer.disconnect()
   }, [prefersReducedMotion])
 
-    return (
+  return (
     <div className="page-shell bg-background text-text-primary">
       <section className="relative min-h-[40vh] overflow-hidden border-b border-border bg-surface-soft px-4 pb-16 pt-44 sm:px-6 lg:px-8">
         <img
@@ -334,7 +333,7 @@ export default function ProcessPage() {
 
       <section className="bg-surface-soft px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
-          <div data-animate="left" data-delay="700" className="reveal">
+          <div data-animate="left" data-delay="140" className="reveal">
             <img
               src={recyclingReuseImage}
               alt="Recycling and reuse facility"
@@ -363,17 +362,14 @@ export default function ProcessPage() {
             <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Why Our Process Matters</h2>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {WHY_CARDS.map((card, index) => (
+          <div data-stagger="110" className="mt-10 grid gap-5 md:grid-cols-3">
+            {WHY_CARDS.map((card) => (
               <article
                 key={card.title}
                 data-animate="up"
-                data-delay={index * 150}
-                className="reveal rounded-xl border border-border bg-surface px-6 py-8 transition hover:border-primary hover:shadow-[0_0_25px_rgba(34,165,89,0.15)]"
+                className="reveal group rounded-xl border border-border bg-surface px-6 py-8 transition hover:border-primary hover:shadow-[0_0_25px_rgba(34,165,89,0.15)]"
               >
-                <card.icon
-                  className={`h-9 w-9 text-primary ${card.spin ? 'motion-safe:animate-spin [animation-duration:6s]' : ''}`}
-                />
+                <card.icon className="h-9 w-9 text-primary transition-transform duration-300 group-hover:-translate-y-1" />
                 <h3 className="mt-5 font-heading text-2xl text-text-primary">{card.title}</h3>
                 <p className="mt-3 text-text-secondary">{card.text}</p>
               </article>
@@ -388,16 +384,17 @@ export default function ProcessPage() {
             <h2 className="font-heading text-3xl text-text-primary sm:text-4xl">Frequently Asked Questions</h2>
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface">
+          <div data-stagger="90" className="rounded-2xl border border-border bg-surface">
             {FAQS.map((item, index) => {
               const isOpen = openFaq === index
 
               return (
                 <article
                   key={item.question}
+                  data-animate={index % 2 === 0 ? 'left' : 'right'}
                   className={`border-b border-border px-4 last:border-b-0 sm:px-6 ${
                     isOpen ? 'border-l-[3px] border-l-primary bg-surface-soft' : ''
-                  }`}
+                  } reveal`}
                 >
                   <button
                     type="button"
@@ -432,7 +429,7 @@ export default function ProcessPage() {
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <Link
               to="/contact"
-              className="glow-green motion-safe:animate-pulse rounded-full bg-primary px-7 py-3 font-semibold text-white"
+              className="glow-green rounded-full bg-primary px-7 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary-hover"
             >
               Schedule Free Pickup
             </Link>

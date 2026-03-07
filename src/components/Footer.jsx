@@ -13,8 +13,8 @@ export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-border bg-background px-4 pb-6 pt-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-10 lg:grid-cols-4">
-          <div>
+        <div data-stagger="90" className="grid gap-10 lg:grid-cols-[1fr_1fr_1.45fr_1fr]">
+          <div data-animate="up" className="reveal">
             <div className="flex items-center gap-2">
               <Recycle className="h-6 w-6 text-primary" />
               <p className="font-heading text-lg text-primary">BHARATH RECYCLERS</p>
@@ -34,7 +34,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
+          <div data-animate="up" className="reveal">
             <h3 className="font-heading text-lg text-text-primary">Quick Links</h3>
             <ul className="mt-4 space-y-2 text-sm text-text-secondary">
               {NAV_LINKS.map((link) => (
@@ -47,17 +47,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div data-animate="up" className="reveal">
             <h3 className="font-heading text-lg text-text-primary">Contact Info</h3>
             <ul className="mt-4 space-y-2 text-sm text-text-secondary">
               <li>Phone: {BUSINESS.PHONE_1}</li>
-              <li>Email: {BUSINESS.EMAIL_1}</li>
-              <li>Email: {BUSINESS.EMAIL_2}</li>
+              <li>Support Email: {BUSINESS.EMAIL_1}</li>
+              <li>Enquiry Email: {BUSINESS.EMAIL_2}</li>
               <li>Address: {BUSINESS.LOCATION}</li>
             </ul>
           </div>
 
-          <div>
+          <div data-animate="up" className="reveal">
             <h3 className="font-heading text-lg text-text-primary">Business Info</h3>
             <ul className="mt-4 space-y-2 text-sm text-text-secondary">
               <li>Trade Name: {BUSINESS.TRADE_NAME}</li>
@@ -68,7 +68,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border pt-5 text-center text-xs uppercase tracking-[0.12em] text-text-secondary">
+        <div data-animate="down" className="reveal mt-10 border-t border-border pt-5 text-center text-xs uppercase tracking-[0.12em] text-text-secondary">
           ©2026 Bharath Recyclers | {BUSINESS.TRADE_NAME}. All Rights Reserved.
         </div>
       </div>

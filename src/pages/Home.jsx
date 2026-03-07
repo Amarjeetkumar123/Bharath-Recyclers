@@ -277,16 +277,16 @@ export default function HomePage() {
               recoverable value while reducing harmful landfill impact.
             </p>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-border bg-surface p-3 text-center">
+            <div data-stagger="90" className="mt-8 grid gap-3 sm:grid-cols-3">
+              <div data-animate="up" className="reveal rounded-xl border border-border bg-surface p-3 text-center">
                 <p className="text-xs uppercase tracking-[0.18em] text-text-secondary">MSME</p>
                 <p className="mt-2 font-semibold text-primary-hover">Certified</p>
               </div>
-              <div className="rounded-xl border border-border bg-surface p-3 text-center">
+              <div data-animate="up" className="reveal rounded-xl border border-border bg-surface p-3 text-center">
                 <p className="text-xs uppercase tracking-[0.18em] text-text-secondary">GST</p>
                 <p className="mt-2 font-semibold text-primary-hover">Registered</p>
               </div>
-              <div className="rounded-xl border border-border bg-surface p-3 text-center">
+              <div data-animate="up" className="reveal rounded-xl border border-border bg-surface p-3 text-center">
                 <p className="text-xs uppercase tracking-[0.18em] text-text-secondary">Bengaluru</p>
                 <p className="mt-2 font-semibold text-primary-hover">Pickup Network</p>
               </div>
@@ -378,7 +378,7 @@ export default function HomePage() {
               collection quality, security controls, and responsible material recovery.
             </p>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div data-stagger="100" className="mt-8 grid gap-4 sm:grid-cols-2">
               {VALUE_PILLARS.map((pillar, index) => {
                 const Icon = pillar.icon
                 const spanClass = index === 2 ? 'sm:col-span-2' : ''
@@ -386,7 +386,8 @@ export default function HomePage() {
                 return (
                   <article
                     key={pillar.title}
-                    className={`rounded-2xl border border-border bg-surface p-4 shadow-[0_0_0_1px_rgba(34,165,89,0.12),0_10px_20px_rgba(11,31,20,0.08)] ${spanClass}`}
+                    data-animate="up"
+                    className={`reveal rounded-2xl border border-border bg-surface p-4 shadow-[0_0_0_1px_rgba(34,165,89,0.12),0_10px_20px_rgba(11,31,20,0.08)] ${spanClass}`}
                   >
                     <Icon className="h-6 w-6 text-primary" />
                     <h3 className="mt-3 font-heading text-lg text-text-primary">{pillar.title}</h3>
@@ -577,28 +578,31 @@ export default function HomePage() {
         <div className="absolute inset-y-0 right-0 w-[68%] bg-gradient-to-l from-text-primary/82 via-text-primary/58 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_52%,rgba(11,31,23,0.42),transparent_46%)]" />
 
-        <div data-animate="up" className="reveal relative flex w-full justify-center lg:justify-end">
+        <div className="relative flex w-full justify-center lg:justify-end">
           <div className="w-full px-4 sm:px-8 lg:w-[min(760px,48vw)] lg:pr-6 xl:pr-10">
-            <div className="w-full text-center [text-shadow:0_4px_16px_rgba(0,0,0,0.55)] lg:mt-2">
-              <Building2 className="mx-auto h-10 w-10 text-accent-gold-soft drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]" />
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/95">
-              Enterprise Services
-            </p>
-            <h2 className="mt-3 font-heading text-3xl text-white sm:text-4xl lg:text-[2.7rem]">
-              Corporate & Government Programs
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-white/95 sm:text-lg">
-              We support volume pickups, IT asset clearance, and compliance documentation for enterprises, departments,
-              institutions, and healthcare facilities.
-            </p>
+            <div data-stagger="95" className="w-full text-center [text-shadow:0_4px_16px_rgba(0,0,0,0.55)] lg:mt-2">
+              <Building2
+                data-animate="down"
+                className="reveal mx-auto h-10 w-10 text-accent-gold-soft drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
+              />
+              <p data-animate="up" className="reveal mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/95">
+                Enterprise Services
+              </p>
+              <h2 data-animate="up" className="reveal mt-3 font-heading text-3xl text-white sm:text-4xl lg:text-[2.7rem]">
+                Corporate & Government Programs
+              </h2>
+              <p data-animate="up" className="reveal mt-5 text-base leading-relaxed text-white/95 sm:text-lg">
+                We support volume pickups, IT asset clearance, and compliance documentation for enterprises, departments,
+                institutions, and healthcare facilities.
+              </p>
 
-            <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-[0.1em] text-white/95">
-              <span>Bulk Pickups</span>
-              <span>IT Asset Disposal</span>
-              <span>Audit Documentation</span>
-            </div>
+              <div data-stagger="85" className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-[0.1em] text-white/95">
+                <span data-animate="up" className="reveal">Bulk Pickups</span>
+                <span data-animate="up" className="reveal">IT Asset Disposal</span>
+                <span data-animate="up" className="reveal">Audit Documentation</span>
+              </div>
 
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <div data-animate="up" className="reveal mt-8 flex flex-wrap justify-center gap-4">
                 <Link
                   to="/contact"
                   className="inline-flex items-center gap-2 rounded-full border border-primary/70 bg-primary px-6 py-3 font-semibold text-white shadow-[0_0_0_1px_rgba(34,165,89,0.3),0_12px_24px_rgba(11,31,20,0.2)] transition hover:-translate-y-0.5"
