@@ -1,0 +1,16 @@
+# React/Vite SPA routing for Apache (Hostinger)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve existing files/directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Route all other requests to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Fallback when mod_rewrite is unavailable
+ErrorDocument 404 /index.html

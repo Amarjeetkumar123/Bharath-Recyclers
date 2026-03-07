@@ -64,6 +64,16 @@ export default function Footer() {
               <li>GSTIN: {BUSINESS.GSTIN}</li>
               <li>MSME: {BUSINESS.MSME}</li>
               <li>Est. 2025</li>
+              <li>
+                <a
+                  href={BUSINESS.CERTIFICATE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-primary-hover hover:text-primary"
+                >
+                  {BUSINESS.CERTIFICATE_LABEL}
+                </a>
+              </li>
             </ul>
           </div>
         </div>

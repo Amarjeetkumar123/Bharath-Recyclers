@@ -1,6 +1,8 @@
-import { CheckCircle2 } from 'lucide-react'
-import { useState } from 'react'
+import emailjs from '@emailjs/browser'
+import { AlertCircle, CheckCircle2, LoaderCircle } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { BUSINESS } from '../utils/constants.js'
+import { buildEnquiryEmailHtml, buildEnquiryEmailText } from '../utils/emailTemplate.js'
 
 const SUBJECT_OPTIONS = [
   'General Enquiry',
@@ -18,10 +20,25 @@ const defaultFields = {
   message: '',
 }
 
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
 export default function ContactForm({ compact = false, onSuccess }) {
   const [fields, setFields] = useState(defaultFields)
   const [errors, setErrors] = useState({})
-  const [showToast, setShowToast] = useState(false)
+  const [status, setStatus] = useState('idle')
+  const [submitMessage, setSubmitMessage] = useState('')
+  const timeoutRef = useRef(null)
+
+  useEffect(
+    () => () => {
+      if (timeoutRef.current) {
+        window.clearTimeout(timeoutRef.current)
+      }
+    },
+    [],
+  )
 
   const updateField = (event) => {
     const { name, value } = event.target
@@ -29,9 +46,11 @@ export default function ContactForm({ compact = false, onSuccess }) {
     setErrors((prev) => ({ ...prev, [name]: undefined }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     const nextErrors = {}
+    setSubmitMessage('')
+    setStatus('idle')
 
     if (!fields.firstName.trim()) {
       nextErrors.firstName = 'First Name is required.'
@@ -48,12 +67,80 @@ export default function ContactForm({ compact = false, onSuccess }) {
       return
     }
 
-    setShowToast(true)
-    setFields(defaultFields)
-    setTimeout(() => {
-      setShowToast(false)
-      onSuccess?.()
-    }, 2200)
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      setStatus('error')
+      setSubmitMessage(
+        'Email service is not configured yet. Add VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID and VITE_EMAILJS_PUBLIC_KEY.',
+      )
+      return
+    }
+
+    setStatus('sending')
+
+    const submittedAt = new Intl.DateTimeFormat('en-IN', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(new Date())
+
+    const payload = {
+      firstName: fields.firstName.trim(),
+      email: fields.email.trim(),
+      phone: fields.phone.trim(),
+      subject: fields.subject,
+      message: fields.message.trim(),
+      submittedAt,
+    }
+
+    const htmlContent = buildEnquiryEmailHtml({
+      brandName: BUSINESS.COMPANY_NAME,
+      tradeName: BUSINESS.TRADE_NAME,
+      firstName: payload.firstName,
+      email: payload.email,
+      phone: payload.phone,
+      subject: payload.subject,
+      message: payload.message,
+      submittedAt: payload.submittedAt,
+      whatsappLink: BUSINESS.WHATSAPP,
+    })
+
+    const textContent = buildEnquiryEmailText({
+      brandName: BUSINESS.COMPANY_NAME,
+      firstName: payload.firstName,
+      email: payload.email,
+      phone: payload.phone,
+      subject: payload.subject,
+      message: payload.message,
+      submittedAt: payload.submittedAt,
+    })
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          to_email: BUSINESS.EMAIL_2,
+          reply_to: payload.email,
+          subject_line: `New Enquiry | ${BUSINESS.COMPANY_NAME} | ${payload.subject}`,
+          html_content: htmlContent,
+          text_content: textContent,
+        },
+        {
+          publicKey: EMAILJS_PUBLIC_KEY,
+        },
+      )
+
+      setStatus('success')
+      setSubmitMessage('Message sent successfully. We will get back to you shortly.')
+      setFields(defaultFields)
+      timeoutRef.current = window.setTimeout(() => {
+        setStatus('idle')
+        onSuccess?.()
+      }, 2200)
+    } catch (error) {
+      setStatus('error')
+      setSubmitMessage('Unable to send message right now. Please try again or contact us on WhatsApp.')
+      console.error('EmailJS send failed:', error)
+    }
   }
 
   const inputClass = 'ui-input bg-background/70'
@@ -149,13 +236,23 @@ export default function ContactForm({ compact = false, onSuccess }) {
 
         <button
           type="submit"
-          className="btn-primary btn-shimmer glow-green w-full"
+          disabled={status === 'sending'}
+          className="btn-primary btn-shimmer glow-green w-full disabled:cursor-not-allowed disabled:opacity-75"
         >
-          Send Message
+          {status === 'sending' ? (
+            <span className="inline-flex items-center gap-2">
+              <LoaderCircle className="h-4 w-4 animate-spin" />
+              Sending...
+            </span>
+          ) : (
+            'Send Message'
+          )}
         </button>
 
         <p className="text-xs text-text-secondary">
-          Form submission is UI only. For immediate help, WhatsApp us at{' '}
+          Enquiries are delivered to{' '}
+          <span className="font-semibold text-text-primary">{BUSINESS.EMAIL_2}</span>. For immediate help, WhatsApp us
+          at{' '}
           <a
             href={BUSINESS.WHATSAPP}
             target="_blank"
@@ -168,10 +265,17 @@ export default function ContactForm({ compact = false, onSuccess }) {
         </p>
       </form>
 
-      {showToast && (
+      {status === 'success' && (
         <div className="flex items-center gap-2 rounded-xl border border-primary/50 bg-primary/10 px-4 py-3 text-sm text-primary-hover">
           <CheckCircle2 className="h-4 w-4" />
-          Message sent successfully. We will get back to you shortly.
+          {submitMessage}
+        </div>
+      )}
+
+      {status === 'error' && (
+        <div className="flex items-center gap-2 rounded-xl border border-red-400/50 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <AlertCircle className="h-4 w-4" />
+          {submitMessage}
         </div>
       )}
     </div>

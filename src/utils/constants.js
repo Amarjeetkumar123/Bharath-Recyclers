@@ -11,6 +11,8 @@ export const BUSINESS = {
   EMAIL_2: 'info@bharathrecyclers.com',
   WHATSAPP: 'https://wa.me/919740883996?text=Hello%20I%20need%20support',
   GST_DATE: '13 January 2025',
+  CERTIFICATE_URL: '/documents/e-waste-certificate-authorization.pdf',
+  CERTIFICATE_LABEL: 'E-Waste Certificate Authorization',
 }
 
 export const NAV_LINKS = [

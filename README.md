@@ -1,16 +1,58 @@
-# React + Vite
+# Bharath Recyclers Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend for Bharath Recyclers.
 
-Currently, two official plugins are available:
+## Local Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Contact Form Email (EmailJS)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The contact/enquiry form uses `@emailjs/browser` and sends messages to `info@bharathrecyclers.com`.
 
-## Expanding the ESLint configuration
+### 1. Add environment values
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Copy `.env.example` to `.env` and fill your EmailJS keys:
+
+```bash
+cp .env.example .env
+```
+
+Required keys:
+
+- `VITE_EMAILJS_SERVICE_ID`
+- `VITE_EMAILJS_TEMPLATE_ID`
+- `VITE_EMAILJS_PUBLIC_KEY`
+
+### 2. Configure EmailJS as a pass-through (no design in EmailJS)
+
+The full branded email template is rendered in code (`src/utils/emailTemplate.js`).
+Keep EmailJS template minimal:
+
+- Set **To Email** as `{{to_email}}`
+- Set **Reply To** as `{{reply_to}}`
+- Set subject as:
+
+```text
+{{subject_line}}
+```
+
+- Set body as:
+
+```html
+{{{html_content}}}
+```
+
+Optional plain text part:
+
+```text
+{{text_content}}
+```
+
+The app sends these params:
+
+- `to_email`, `reply_to`
+- `subject_line`, `html_content`, `text_content`

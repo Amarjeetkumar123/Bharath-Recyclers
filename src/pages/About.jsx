@@ -1,4 +1,4 @@
-import { Flag, Target } from 'lucide-react'
+import { Flag, ShieldCheck, Target } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import aboutHeroImage from '../assets/About_page_Lenovo-1024x683.webp'
 import aboutStoryImage from '../assets/e-waste-3.webp'
@@ -114,6 +114,24 @@ export default function AboutPage() {
                 <p className="mt-2 font-semibold text-primary">{value}</p>
               </article>
             ))}
+          </div>
+
+          <div
+            data-animate="up"
+            className="reveal mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/25 bg-surface-soft px-5 py-4"
+          >
+            <div className="flex items-center gap-3">
+              <ShieldCheck className="h-5 w-5 text-primary" />
+              <p className="text-sm font-semibold text-text-primary">{BUSINESS.CERTIFICATE_LABEL}</p>
+            </div>
+            <a
+              href={BUSINESS.CERTIFICATE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center rounded-full border border-primary/70 bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-hover"
+            >
+              Open PDF
+            </a>
           </div>
         </div>
       </section>

@@ -292,12 +292,22 @@ export default function HomePage() {
               </div>
             </div>
 
-            <Link
-              to="/about"
-              className="mt-8 inline-flex items-center gap-2 rounded-full border border-primary/70 bg-primary px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5"
-            >
-              Explore About Us <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 rounded-full border border-primary/70 bg-primary px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5"
+              >
+                Explore About Us <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={BUSINESS.CERTIFICATE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 font-semibold text-text-primary transition hover:border-primary hover:text-primary-hover"
+              >
+                {BUSINESS.CERTIFICATE_LABEL}
+              </a>
+            </div>
           </div>
 
           <div data-animate="right" className="reveal relative">
