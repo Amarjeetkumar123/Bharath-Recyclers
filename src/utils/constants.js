@@ -1,3 +1,5 @@
+const WHATSAPP_PHONE = '9740883996'
+
 export const BUSINESS = {
   COMPANY_NAME: 'Bharath Recyclers',
   TRADE_NAME: 'Shree Varahi Global Enterprises',
@@ -7,9 +9,10 @@ export const BUSINESS = {
   ACTIVITY: 'Trading',
   LOCATION: 'Bengaluru, Karnataka',
   PHONE_1: '9740883996',
-  EMAIL_1: 'support@bharathrecyclers.com',
-  EMAIL_2: 'info@bharathrecyclers.com',
-  WHATSAPP: 'https://wa.me/919740883996?text=Hello%20I%20need%20support',
+  ENQUIRY_PHONE: '9036373001',
+  EMAIL: 'sadiq@bharathrecyclers.com',
+  WHATSAPP_PHONE,
+  WHATSAPP: `https://wa.me/91${WHATSAPP_PHONE}?text=Hello%20I%20need%20support`,
   GST_DATE: '13 January 2025',
   CERTIFICATE_URL: '/documents/e-waste-certificate-authorization.pdf',
   CERTIFICATE_LABEL: 'E-Waste Certificate Authorization',

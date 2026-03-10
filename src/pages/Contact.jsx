@@ -6,9 +6,9 @@ import useScrollAnimation from '../hooks/useScrollAnimation.js'
 import { BUSINESS } from '../utils/constants.js'
 
 const CONTACT_CARDS = [
-  { icon: PhoneCall, label: 'Primary Phone', value: BUSINESS.PHONE_1 },
-  { icon: Mail, label: 'Support Email', value: BUSINESS.EMAIL_1 },
-  { icon: Mail, label: 'General Email', value: BUSINESS.EMAIL_2 },
+  { icon: PhoneCall, label: 'WhatsApp', value: BUSINESS.WHATSAPP_PHONE },
+  { icon: PhoneCall, label: 'Enquiry Phone', value: BUSINESS.ENQUIRY_PHONE },
+  { icon: Mail, label: 'Email', value: BUSINESS.EMAIL },
   { icon: MapPin, label: 'Address', value: `${BUSINESS.LOCATION}, India` },
   { icon: Clock3, label: 'Hours', value: 'Monday–Saturday, 9:00 AM – 6:00 PM' },
 ]

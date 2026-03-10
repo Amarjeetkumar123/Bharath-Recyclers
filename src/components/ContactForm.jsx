@@ -118,7 +118,7 @@ export default function ContactForm({ compact = false, onSuccess }) {
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
-          to_email: BUSINESS.EMAIL_2,
+          to_email: BUSINESS.EMAIL,
           reply_to: payload.email,
           subject_line: `New Enquiry | ${BUSINESS.COMPANY_NAME} | ${payload.subject}`,
           html_content: htmlContent,
@@ -251,7 +251,7 @@ export default function ContactForm({ compact = false, onSuccess }) {
 
         <p className="text-xs text-text-secondary">
           Enquiries are delivered to{' '}
-          <span className="font-semibold text-text-primary">{BUSINESS.EMAIL_2}</span>. For immediate help, WhatsApp us
+          <span className="font-semibold text-text-primary">{BUSINESS.EMAIL}</span>. For immediate help, WhatsApp us
           at{' '}
           <a
             href={BUSINESS.WHATSAPP}

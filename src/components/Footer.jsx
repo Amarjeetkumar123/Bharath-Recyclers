@@ -50,9 +50,9 @@ export default function Footer() {
           <div data-animate="up" className="reveal">
             <h3 className="font-heading text-lg text-text-primary">Contact Info</h3>
             <ul className="mt-4 space-y-2 text-sm text-text-secondary">
-              <li>Phone: {BUSINESS.PHONE_1}</li>
-              <li>Support Email: {BUSINESS.EMAIL_1}</li>
-              <li>Enquiry Email: {BUSINESS.EMAIL_2}</li>
+              <li>WhatsApp: {BUSINESS.WHATSAPP_PHONE}</li>
+              <li>Enquiry: {BUSINESS.ENQUIRY_PHONE}</li>
+              <li>Email: {BUSINESS.EMAIL}</li>
               <li>Address: {BUSINESS.LOCATION}</li>
             </ul>
           </div>
